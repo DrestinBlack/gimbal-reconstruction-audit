@@ -28,4 +28,4 @@ Use Python 3.12.16 and FFmpeg 7.1.6 for the tested setup. Other decoder or packa
 
 Yannick Peings and Marik von Rennenkampff, [Reconstruction of Potential Flight Paths for the January 2015 Gimbal UAP](https://arxiv.org/abs/2306.08773v2), 2023, especially Figs. 5–7 and A2. [Original reconstruction](https://github.com/ypeings/Gimbal-UAP/tree/0ed79b37dafc5f263ee24102ba7cc41310e5180f). [Graves' account](https://ryangraves.substack.com/p/gimbal). Prior discussion of [scenario dependence](https://www.metabunk.org/threads/which-gimbal-scenario-is-more-likely-%E2%80%94-30-nm-or-10-nm.12344/).
 
-Private draft. No distribution license has been selected. Original sources remain with their respective rights holders. The video, paper, source table, original code and screenshot are excluded.
+See [provenance](PROVENANCE.md) for West’s earlier work and the timing discussion. [Reuse terms](LICENSE) apply only to original contributions.

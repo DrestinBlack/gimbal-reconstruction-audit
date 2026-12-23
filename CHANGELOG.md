@@ -1,5 +1,9 @@
 # Changes
 
+## 0.2 · 23 December 2026
+
+Corrects the missing timing credit to Mick West. Documents five overlaps and Peings’s reply. Leads with Figure A2, checks sampled acceleration, explains the earlier cloud correction and specifies reuse terms. The two numerical tables and chart are unchanged.
+
 ## 0.1 · 23 December 2026
 
 First private technical comment. Includes an auditable two-path demonstration, Fig. A2 mask replay, within-mode area check and window timing audit. The supporting notes distinguish the failed independent observer fits from the constructive example. Earlier working files and corrections remain preserved separately.

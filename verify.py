@@ -1,6 +1,7 @@
 """Offline review, Python 3.10+. No dependencies."""
 import csv
 from math import sin, cos, dist, hypot, sqrt
+# Speed-window audit follows Mick West, https://github.com/ypeings/Gimbal-UAP/issues/1
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -40,6 +41,11 @@ def verify():
             assert min(forward)>53 and abs(max(map(abs,cross))-.39983)<.0001
         print('line' if P is line else 'curve','minimum 3D airspeed %.2f kt, minimum signed ground progress %.2f kt' %
               (min(speeds(P,1)),min(forward)))
+    # Second differences in NM at 1/3 s spacing, expressed in standard gravity.
+    peak = max(hypot(*(z-2*y+x for x,y,z in zip(a,b,c))) * 1852 * 9 / 9.80665
+               for a,b,c in zip(curve,curve[1:],curve[2:]))
+    assert 3.11 < peak < 3.12 and 226.17 < min(speeds(curve,1)) < 226.19
+    print('Curve peak sampled net acceleration %.2f g' % peak)
     grid = path(9)
     for air,expected in [(0,751),(1,931)]:
         v = [hypot(*[(b[j]-a[j])*10800-air*wind[j] for j in (0,1)]) for a,b in zip(grid,grid[1:])]

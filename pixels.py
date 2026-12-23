@@ -1,4 +1,5 @@
 """Optional source-level audit. Pass the arXiv PDF and the original WMV."""
+# Reference mask from Peings and von Rennenkampff, arXiv:2306.08773v2, Fig A2.
 from pathlib import Path
 import hashlib, subprocess, sys
 import cv2, fitz, numpy as np

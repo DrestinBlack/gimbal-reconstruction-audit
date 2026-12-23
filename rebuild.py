@@ -1,5 +1,6 @@
 """Regenerate the numerical geometry from the pinned third-party table."""
 import csv, hashlib, sys
+# Reimplementation of https://github.com/ypeings/Gimbal-UAP/blob/0ed79b37dafc5f263ee24102ba7cc41310e5180f/Gimbal_LoS_main.py
 from pathlib import Path
 import numpy as np
 
