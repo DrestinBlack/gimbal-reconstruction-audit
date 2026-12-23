@@ -16,7 +16,7 @@ Keep the modeled observer, wind, 104 sightlines and both endpoints of the 8 naut
 
 ![Ground tracks and airspeeds for two reconstructions sharing viewing directions and endpoints](figures/tracks.svg)
 
-The curved alternative turns about 79° in air heading, peaks at **3.11 g** in sampled net acceleration and gives up the reported stop and abrupt reversal. The authors had witness-based reasons to consider a straight line. The comparison isolates what the reconstructed directions require. No single aircraft path tested here satisfies every constraint.
+The curved alternative turns about 79° in air heading, peaks at **3.11 g** in sampled net acceleration (about 1.35 g with smooth interpolation) and gives up the reported stop and abrupt reversal. The authors had witness-based reasons to consider a straight line. The comparison isolates what the reconstructed directions require. No single aircraft path tested here satisfies every constraint.
 
 ### One-minute offline check
 
