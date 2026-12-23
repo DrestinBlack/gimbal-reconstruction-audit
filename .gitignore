@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+*.wmv
+*.zip
+*.pdf
+.env*
+.DS_Store
