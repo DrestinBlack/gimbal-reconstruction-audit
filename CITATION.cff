@@ -4,5 +4,5 @@ title: "Gimbal reconstruction audit"
 authors:
   - family-names: Boge
     given-names: Alex
-version: "0.2"
+version: "0.3"
 type: software

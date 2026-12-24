@@ -1,5 +1,9 @@
 # Changes
 
+## 0.3 · 23 December 2026
+
+Added a separate exploratory comparison of constant-rate tracks, roll calibration, later-frame prediction, relative altitude and Go Fast. The original Figure A2 and trajectory checks remain unchanged. See [methods and attribution](tests2026/METHODS.md).
+
 ## 0.2 · 23 December 2026
 
 Corrects the missing timing credit to Mick West. Documents five overlaps and Peings’s reply. Leads with Figure A2, checks sampled acceleration, explains the earlier cloud correction and specifies reuse terms. The two numerical tables and chart are unchanged.

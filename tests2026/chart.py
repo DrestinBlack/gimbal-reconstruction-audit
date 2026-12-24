@@ -1,0 +1,38 @@
+import matplotlib as mpl
+mpl.use('Agg')
+import matplotlib.pyplot as plt
+import numpy as np
+mpl.rcParams.update({'svg.fonttype':'none','svg.hashsalt':'ga03','font.size':10,'axes.spines.top':False,'axes.spines.right':False,'axes.spines.left':False,'axes.spines.bottom':False,'text.color':'#182d41','axes.labelcolor':'#182d41','xtick.color':'#364c61','ytick.color':'#364c61'})
+x=np.genfromtxt('comparison.csv',delimiter=',',names=True)
+fig,axs=plt.subplots(2,1,figsize=(10,7.6))
+fig.subplots_adjust(top=.81,bottom=.14,left=.105,right=.965,hspace=.56)
+fig.text(.046,.938,'How well do turning paths reproduce the clouds?',fontsize=19,weight='bold')
+fig.text(.046,.886,'Combined horizontal and vertical RMS error in pixels. Lower is better. Vertical scales are logarithmic.',fontsize=11)
+for i,(ax,keys,labels,title) in enumerate(zip(axs,[['fit','shared'],['later700','later800']],[['Refit at each range','Reuse West’s 24.33 NM calibration'],['Fit through frame 700','Fit through frame 800']],['Full recording','Later frames only, relative to the last fitted frame'])):
+ for k,col,label,marker in zip(keys,['#00796b','#bf5023'],labels,['o','s']):
+  ax.semilogy(np.arange(9),np.hypot(x[k+'X'],x[k+'Y']),color=col,marker=marker,label=label,lw=2)
+ ax.set_xticks(range(9),x['nm'].astype(int))
+ ax.set_yticks([1,3,10,30,100]+([300] if i else []),[1,3,10,30,100]+([300] if i else []))
+ ax.minorticks_off();ax.grid(axis='y',color='#dce4e9');ax.set_title(title,loc='left',weight='bold',fontsize=12,pad=10)
+ ax.legend(frameon=False,loc='upper right',ncol=2,fontsize=9)
+axs[1].set_xlabel('Initial slant range (NM), equally spaced cases')
+fig.text(.046,.028,'Exploratory fits to the same recording. The 24.33 NM calibration was fitted on the full clip. No range is identified.',fontsize=10)
+fig.savefig('comparison.svg',metadata={'Date':None});fig.savefig('preview.png',dpi=85)
+p=np.genfromtxt('vertical.csv',delimiter=',',names=True)
+g=np.genfromtxt('sea.csv',delimiter=',',names=True)
+fig,(ax,bx)=plt.subplots(1,2,figsize=(11,4.8))
+fig.subplots_adjust(left=.07,right=.96,top=.76,bottom=.25,wspace=.34)
+fig.text(.05,.91,'Two ways a close match can mislead',fontsize=18,weight='bold')
+ax.set_title('Gimbal  /  Fitted downward excursion',loc='left',weight='bold',pad=14)
+ax.bar(range(9),-p['minFt'],color='#00796b')
+ax.set_xticks(range(9),p['nm'].astype(int));ax.set_xlabel('Initial range (NM)');ax.set_ylabel('Feet')
+bx.set_title('Go Fast  /  Direction error',loc='left',weight='bold',pad=14)
+vals=[g[k][1] for k in ['raw','bank','additive','projected','fittedBasis']]
+bx.barh(range(5),vals,color=['#62798c']+['#bf5023']*3+['#00796b'])
+bx.set_yticks(range(5),['Raw','Bank','Additive','Projected','Fitted basis']);bx.invert_yaxis();bx.set_xlim(0,24);bx.set_xlabel('RMS degrees, 0.527° scene, middle strip')
+for i,v in enumerate(vals):bx.text(v+.4,i,'%.2f'%v,va='center')
+fig.text(.05,.088,'Each height fit misses by less than 0.008° RMS.',weight='bold')
+fig.text(.05,.038,'All assume the panorama directly measures elevation.')
+fig.text(.53,.088,'The fitted basis uses information from Go Fast.',weight='bold')
+fig.text(.53,.038,'This agreement cannot independently calibrate Gimbal.')
+fig.savefig('controls.svg',metadata={'Date':None});fig.savefig('preview2.png',dpi=80)

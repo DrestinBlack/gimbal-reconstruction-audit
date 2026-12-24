@@ -1,6 +1,6 @@
 # Gimbal reconstruction audit
 
-**Alex Boge (@alexboge) · Technical review edition 0.2 · 23 December 2026**
+**Alex Boge (@alexboge) · Technical review edition 0.3 · 23 December 2026**
 
 ## Which frame produced Figure A2?
 
@@ -21,6 +21,10 @@ The curved alternative turns about 79° in air heading, peaks at **3.11 g** in s
 ### One-minute offline check
 
 Run `python verify.py` with Python 3.10 or newer. It checks the two supplied tables, including speeds, progress, acceleration, area changes and timing. Rebuilding the tables and matching the illustration require [external inputs](REPRODUCE.md).
+
+## What does the cloud motion constrain?
+
+In a separate [sensitivity study](tests2026/README.md), the strongest full-recording cloud fit among nine tested constant-rate turns starts at 24 NM. Several other ranges fit closely after refitting camera corrections. Changing the forecast interval changes the ranking. No tested turn matches every sampled azimuth bin. The study includes [two visual comparisons](tests2026/README.md), a Go Fast control and [source-level replay instructions](tests2026/METHODS.md).
 
 ## When did the speed minima occur?
 
