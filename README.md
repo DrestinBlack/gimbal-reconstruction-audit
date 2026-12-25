@@ -2,6 +2,12 @@
 
 **Alex Boge (@alexboge) · Technical review edition 0.3 · 23 December 2026**
 
+## [Gimbal in ten figures](graphics/README.md)
+
+[![Measured cloud jolts and apparent rotation](graphics/Gimbal-01-Jolts.png)](graphics/README.md)
+
+[View the complete gallery](graphics/README.md) for the Navy frame comparison, alternative tracks, leveling, range and timing checks.
+
 ## Which frame produced Figure A2?
 
 We matched the black-and-white outline in [Peings and von Rennenkampff’s Figure A2](https://arxiv.org/abs/2306.08773v2) to **frame 773** of the Navy recording, counting from zero. All **1,221** positions in the reconstructed 33 × 37 mask agree, including the 236 selected pixels. Only one placement matched within the region and frames searched.
