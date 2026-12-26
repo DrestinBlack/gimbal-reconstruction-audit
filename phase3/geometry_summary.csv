@@ -1,0 +1,17 @@
+split,family,8nm_valid,8nm_flag,8nm_closure,8nm_noise_valid,8nm_noise_flag,8nm_noise_closure,known_start_valid,known_start_flag,known_start_closure,count,subset
+development,far_descend,20000,18014,7297,20000,17997,7290,19614,0,0,20000,all
+development,far_level,20000,17954,7328,20000,17954,7318,19631,0,0,20000,all
+development,near_reverse,19996,18603,10556,19989,18595,10557,20000,18959,10167,20000,all
+development,near_turn,18660,892,180,18586,892,180,19131,776,183,20000,all
+holdout,far_descend,5000,4508,1807,5000,4501,1802,4906,0,0,5000,all
+holdout,far_level,5000,4476,1806,5000,4471,1808,4920,0,0,5000,all
+holdout,near_reverse,4997,4647,2672,4994,4644,2673,5000,4748,2578,5000,all
+holdout,near_turn,4692,241,49,4680,240,50,4811,201,50,5000,all
+development,far_descend,7912,6848,5965,7912,6841,5966,7768,0,0,7912,angular_subset
+development,far_level,8691,7488,6464,8691,7483,6461,8561,0,0,8691,angular_subset
+development,near_reverse,12451,11316,9930,12451,11318,9925,12451,11479,9697,12451,angular_subset
+development,near_turn,3699,136,110,3699,136,108,3699,104,93,3699,angular_subset
+holdout,far_descend,1968,1721,1502,1968,1720,1498,1937,0,0,1968,angular_subset
+holdout,far_level,2144,1846,1606,2144,1846,1612,2119,0,0,2144,angular_subset
+holdout,near_reverse,3164,2871,2514,3164,2870,2514,3164,2925,2461,3164,angular_subset
+holdout,near_turn,923,36,28,923,35,28,923,28,26,923,angular_subset

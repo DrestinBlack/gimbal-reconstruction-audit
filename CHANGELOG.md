@@ -1,5 +1,9 @@
 # Changes
 
+## 0.5 · 26 December 2026
+
+Added [Phase 3](phase3/README.md) with a synthetic straight-flight counterexample, range and heading sensitivity, calibration checks, three forecast windows and synthetic image recovery tests.
+
 ## 0.4 · 26 December 2026
 
 Added [leveling tests](leveling/README.md) with attribution to HeraldOTSS and Mick West, a fresh Navy video extraction, a texture check and both fixed and changing relative height comparisons. Updated the root README checksum, which had fallen behind the gallery addition.

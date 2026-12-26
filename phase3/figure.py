@@ -1,0 +1,21 @@
+import matplotlib.pyplot as plt
+import numpy as np,pandas as pd
+d=pd.read_csv('example.csv')
+fig,ax=plt.subplots(2,1,figsize=(10,6.3),sharex=True)
+fig.subplots_adjust(left=.11,right=.94,bottom=.18,top=.78,hspace=.44)
+fig.text(.06,.92,'A straight flight can produce a reversing reconstruction',weight='bold',fontsize=17,color='#16334c')
+fig.text(.06,.85,'Simulation  /  Same horizontal bearings at all 104 samples. Each panel measures progress along its own path.',fontsize=10)
+for a,y,c,title in zip(ax,[np.hypot(d.true_x-d.true_x[0],d.true_y-d.true_y[0]),d.progress],['#007b75','#b7471a'],['Generated flight  •  41.1 NM starting horizontal range','Inferred path  •  8 NM starting slant range and a fixed ground line']):
+    a.plot(d.seconds,y,color=c,lw=3)
+    a.set_ylabel('Progress (NM)')
+    a.set_xlim(0,35)
+    a.set_ylim(bottom=0)
+    a.set_title(title,loc='left',fontsize=11,weight='bold')
+    a.spines[['right','top']].set_visible(False)
+    a.grid(axis='y',alpha=.2)
+    a.scatter(d.seconds.iloc[-1],y.iloc[-1],color=c,zorder=3)
+ax[1].axvline(d.seconds[76],color='#b7471a',ls=':')
+ax[1].text(26,.55,'Direction changes',color='#b7471a')
+ax[1].set_xlabel('Model time (seconds)')
+fig.text(.06,.037,'Vertical scales differ. This example does not match every elevation or cloud measurement.',fontsize=10,color='#40556a')
+fig.savefig('tracks.png',dpi=165)

@@ -1,6 +1,14 @@
 # Gimbal reconstruction audit
 
-**Alex Boge (@alexboge) · Technical review edition 0.4 · 26 December 2026**
+**Alex Boge (@alexboge) · Technical review edition 0.5 · 26 December 2026**
+
+## [Can a straight flight look like a reversal?](phase3/README.md)
+
+**Yes, in a controlled example.** We generated a straight flight. Applying a short starting range and a fixed ground line to its horizontal bearings produced a path that doubled back. Both solutions match those simulated bearings. Their elevations differ. This does not establish the actual range or motion in the Navy recording.
+
+[![Generated and inferred motion](phase3/tracks.png)](phase3/README.md)
+
+[Phase 3](phase3/README.md) includes 100,000 geometric trials, 1,000 synthetic image sequences, forecast tests and calibration limits. Even picking the flatter panorama missed 27 of 80 simulated pans in the reserved set.
 
 ## [Does the panorama require a downward pan?](leveling/README.md)
 
