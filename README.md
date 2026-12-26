@@ -1,6 +1,12 @@
 # Gimbal reconstruction audit
 
-**Alex Boge (@alexboge) · Technical review edition 0.3 · 23 December 2026**
+**Alex Boge (@alexboge) · Technical review edition 0.4 · 26 December 2026**
+
+## [Does the panorama require a downward pan?](leveling/README.md)
+
+Using the same Navy frames, our ten-frame optical flow gives **0.358° down with bank plus pitch and 0.027° with projected up**. This closely reproduces [HeraldOTSS’s comparison](https://github.com/HeraldOTSS/UAP-Reconstructions/tree/f3bc228c52103aa4e17ce07a46717b7fa42717eb/Gimbal/03-Range-Argument) with a second tracker. Shorter steps change the sweep. Cloud texture favors projected up early if the streaks are horizontal. The actual camera orientation remains unresolved.
+
+[Endpoint and timing tests](leveling/README.md#archived-match-experiment) extend [Mick West’s timing analysis](https://github.com/MickWest/Gimbal-Analysis/blob/9ec6892/Claims/Tilt.md). Closing at fixed relative height misses the middle of the curve even when the endpoints agree. The published changing-height example fares much better under projected up. Neither comparison establishes range.
 
 ## [Gimbal in ten figures](graphics/README.md)
 

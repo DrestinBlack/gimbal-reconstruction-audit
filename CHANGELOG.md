@@ -1,5 +1,9 @@
 # Changes
 
+## 0.4 · 26 December 2026
+
+Added [leveling tests](leveling/README.md) with attribution to HeraldOTSS and Mick West, a fresh Navy video extraction, a texture check and both fixed and changing relative height comparisons. Updated the root README checksum, which had fallen behind the gallery addition.
+
 ## 0.3 · 23 December 2026
 
 Added a separate exploratory comparison of constant-rate tracks, roll calibration, later-frame prediction, relative altitude and Go Fast. The original Figure A2 and trajectory checks remain unchanged. See [methods and attribution](tests2026/METHODS.md).
