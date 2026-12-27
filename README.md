@@ -1,6 +1,10 @@
 # Gimbal reconstruction audit
 
-**Alex Boge (@alexboge) · Technical review edition 0.7 · 27 December 2026**
+**Alex Boge (@alexboge) · Technical review edition 0.8 · 27 December 2026**
+
+## [What the recording supports](review/CONCLUSIONS.md)
+
+The imagery alone does not require a physical U-turn or establish extraordinary flight performance. Camera effects could contribute to the apparent rotation. The source and its range remain unresolved. A [forecast sensitivity test](review/CONCLUSIONS.md#does-the-earlier-forecast-pick-a-winner) shows why the earlier advantage for a distant straight path depends on the competing model and how much of the recording it sees.
 
 ## [Can a single point produce an image that turns?](limits/README.md)
 

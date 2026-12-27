@@ -1,5 +1,9 @@
 # Changes
 
+## 0.8 · 27 December 2026
+
+Added [conclusions and forecast sensitivity](review/CONCLUSIONS.md). Allowing a variable speed profile and line heading improves the nearby reversal on later splits and qualifies the earlier forecast result.
+
 ## 0.7 · 27 December 2026
 
 Added [point-source controls and a flight-performance sensitivity check](limits/README.md), including byte-level replay differences, the early mismatch and the limits of aircraft comparisons.
