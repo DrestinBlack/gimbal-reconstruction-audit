@@ -1,5 +1,9 @@
 # Changes
 
+## 0.7 · 27 December 2026
+
+Added [point-source controls and a flight-performance sensitivity check](limits/README.md), including byte-level replay differences, the early mismatch and the limits of aircraft comparisons.
+
 ## 0.6 · 27 December 2026
 
 Added [image growth and early rotation](early/README.md), a bound across two range curves, a 101-path comparison, an independent extraction from the credited Zaine Michael edit, and checks on radar and aircraft-performance claims. Includes the mismatch for our own alternative.

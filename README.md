@@ -1,6 +1,10 @@
 # Gimbal reconstruction audit
 
-**Alex Boge (@alexboge) · Technical review edition 0.6 · 27 December 2026**
+**Alex Boge (@alexboge) · Technical review edition 0.7 · 27 December 2026**
+
+## [Can a single point produce an image that turns?](limits/README.md)
+
+In a replay of Mick West’s fitted optics a point produces an 81.47° turn between frames 767 and 935. Holding the optical angle fixed gives 0.50°. The model receives a fitted angle history and overstates the early drift in the sample comparison. The physical cause remains open. [Aircraft force estimates](limits/README.md#a-separate-flight-performance-check) also depend strongly on sampling.
 
 ## [Can the change in image size pick a flight path?](early/README.md)
 
