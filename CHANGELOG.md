@@ -1,5 +1,9 @@
 # Changes
 
+## 0.6 · 27 December 2026
+
+Added [image growth and early rotation](early/README.md), a bound across two range curves, a 101-path comparison, an independent extraction from the credited Zaine Michael edit, and checks on radar and aircraft-performance claims. Includes the mismatch for our own alternative.
+
 ## 0.5 · 26 December 2026
 
 Added [Phase 3](phase3/README.md) with a synthetic straight-flight counterexample, range and heading sensitivity, calibration checks, three forecast windows and synthetic image recovery tests.

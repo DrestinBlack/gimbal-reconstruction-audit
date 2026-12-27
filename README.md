@@ -1,6 +1,14 @@
 # Gimbal reconstruction audit
 
-**Alex Boge (@alexboge) · Technical review edition 0.5 · 26 December 2026**
+**Alex Boge (@alexboge) · Technical review edition 0.6 · 27 December 2026**
+
+## [Can the change in image size pick a flight path?](early/README.md)
+
+**The closest early match predicts 20.09% growth later. The measured change is 4.02%.** We varied distance between two existing 8 NM examples. Even allowing arbitrary movement between their range curves, a fixed projected emitting area requires at least 18.28% late growth in the 30-frame comparison. This also challenges our own curved example. Other paths and variable image formation remain possible.
+
+[![Area changes across 101 close paths](early/comparison.png)](early/README.md)
+
+The [first 20 seconds](early/README.md#what-turns-in-the-first-20-seconds) show measurable drift relative to the video frame. The cause remains open. The [radar and performance checks](early/README.md#what-radar-could-distinguish) separate an assumed distance from a verified reversal and explain why the reconstructed speeds alone cannot establish F-22 feasibility.
 
 ## [Can a straight flight look like a reversal?](phase3/README.md)
 
