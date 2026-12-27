@@ -327,8 +327,8 @@ z
    </g>
    <g id="patch_16">
     <path d="M 459.089231 191.101091 
-L 703.155123 191.101091 
-L 703.155123 217.806545 
+L 676.834821 191.101091 
+L 676.834821 217.806545 
 L 459.089231 217.806545 
 z
 " clip-path="url(#pa22c7b5f57)" style="fill: #bf5023"/>
@@ -458,7 +458,7 @@ z
     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #182d41" x="730.026452" y="173.831375" transform="rotate(-0 730.026452 173.831375)">21.19</text>
    </g>
    <g id="text_34">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #182d41" x="708.175636" y="207.213193" transform="rotate(-0 708.175636 207.213193)">19.45</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #182d41" x="681.855334" y="207.213193" transform="rotate(-0 681.855334 207.213193)">17.35</text>
    </g>
    <g id="text_35">
     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #182d41" x="467.62104" y="240.595011" transform="rotate(-0 467.62104 240.595011)">0.28</text>

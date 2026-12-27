@@ -11,16 +11,16 @@ a=az(g[:,4:6])
 def ray(par):
     r,s,h=par
     return unit(a[0])*r+t[:,None]/3600*unit(h*D)*s-o
-def solve(limit):
-    return least_squares(lambda p: (az(ray(p))-a)[:limit]/D,[30,450,-50],bounds=([20,150,-130],[50,650,30]),ftol=1e-13,xtol=1e-13,gtol=1e-13).x
-def rms(v):return np.mean(v*v)**.5
-fits=[]
-for end in [84,104]:
-    fit=solve(end)
-    err=(az(ray(fit))-a)/D
-    fits.append([end,*fit,rms(err[:end]),rms(err[84:]),max(abs(err))])
-print(fits)
-pd.DataFrame(fits,columns='train_n horizontal_nm speed_kt heading_deg train_rms_deg last20_rms_deg max_abs_deg'.split()).to_csv('fit.csv',index=False)
+# This synthetic construction uses the full record. See forecast.py for temporal splits.
+result=least_squares(lambda p: (az(ray(p))-a)/D,[30,450,-50],
+                     bounds=([20,150,-130],[50,650,30]),ftol=1e-13,xtol=1e-13,gtol=1e-13)
+if not result.success:
+    raise RuntimeError(result.message)
+fit=result.x
+err=(az(ray(fit))-a)/D
+row=[len(g),*fit,np.mean(err*err)**.5,max(abs(err))]
+print(row)
+pd.DataFrame([row],columns='train_n horizontal_nm speed_kt heading_deg train_rms_deg max_abs_deg'.split()).to_csv('fit.csv',index=False)
 # Exact horizontal projection and a bounded range-grid analogue, both using synthetic bearings
 true=ray(fit)
 direction=unit(az(true))

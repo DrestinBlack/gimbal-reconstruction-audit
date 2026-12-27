@@ -1,20 +1,57 @@
-# Gimbal cloud jolts | Alex Boge | 24 December 2026
-Exploratory follow-up to GIMBAL_FINAL_REPORT.md O5b. @blessedlyunwoke supplied the five peaks and analysis recipe that prompted this check. The observational idea predates it (Mick West https://www.youtube.com/watch?v=qsEjV8DdSbs at 15:23 and Metabunk Gimbal thread 9333 page 9). This is a new implementation with prior knowledge of the proposed events. No blind prediction, preregistration or independent footage.
+# Gimbal cloud jolts
+
+Alex Boge · Original gallery 24 December 2026 · Review 0.9 · 27 December 2026
+
+**Four of four turns have a cloud jolt within four frames of the 10% crossing. At 25% and 50% the count falls to three.** These markers describe how far the patch angle has changed. None measures the mechanical start of a turn.
+
+HeraldOTSS (@blessedlyunwoke) supplied the five peaks and recipe that prompted this exploratory follow-up to O5b. Earlier discussion includes [Mick West's video at 15:23](https://www.youtube.com/watch?v=qsEjV8DdSbs&t=923s) and Metabunk Gimbal thread 9333, page 9. We knew the proposed events before implementing this check.
+
+## Timing sensitivity
+
+All labels here start at **one**. Each entry gives the first crossing label and, in parentheses, the nearest cloud peak minus that label in frames. Positive means the peak follows the crossing. The fifth peak at 1002 is outside the four-frame tolerance for every marker.
+
+| Cloud peak | Residual right, down (px) | 10% | 25% | 50% |
+|---:|---:|---:|---:|---:|
+| 720 | +0.14, +2.95 | 718 (+2) | 718 (+2) | 722 (−2) |
+| 815 | +0.78, +2.80 | 813 (+2) | 816 (−1) | 818 (−3) |
+| 865 | +1.21, +2.84 | 868 (−3) | 871 (−6) | 891 (−26) |
+| 984 | +7.07, +5.94 | 980 (+4) | 980 (+4) | 983 (+1) |
+| 1002 | −7.16, −1.02 | No match | No match | No match |
+
+The largest change spans +24.09° to −41.14°. Its jolt precedes the 10% crossing by three frames and the [50% marker used for reversal timing](../README.md#reversal-timing-in-one-model) by 26 frames, about 0.87 s. We used West's centered five-frame median, the original rounded endpoint angles and the original search starts in [timing.py](timing.py). Neither the angle midpoint nor the first crossing measures maximum angular speed. Centered filters use future pictures. This comparison cannot establish causal order.
+
+## How the peaks were selected
+
+For midpoint f we track the lower clouds from f−1 to f+1 using normalized cross-correlation (x 125:375, y 275:380, radius 14, subpixel quadratic refinement, Gaussian sigma 2). We subtract each displacement component's centered 21-frame median. Of 1,029 pairs, only 372 and 373 fall below 0.85 correlation, spanning the polarity change.
+
+Earlier code printed the full ranking before applying the exclusions in interpretation. The revised check explicitly excludes those two pairs **before** ranking residual lengths and suppressing neighbors closer than 15 frames. It retains the original displacement medians. The five largest eligible separated peaks are 984, 1002, 865, 720 and 815 in descending order, identical to the ranking from frame 600 onward. Each correlation exceeds 0.97.
+
+At 1002 the horizontal motion is similar in size and opposite in direction to 984. Recovery is one possibility. The median-filtered patch angle changes just +0.32° across ten frames centered there versus −28.91° at 984. The target centroid also shifts left at thresholds 25–45. Shape changes can move a centroid. The eight-tile affine estimate has a 95th percentile absolute apparent rotation of 1.52° across late two-frame steps. It cannot establish actual pod roll.
+
+## Other sensitivity checks
+
+- The same five neighborhoods appear for median widths 11, 21, 31 and 41 and a smaller region using 1, 2 and 4 frame steps. Raw tracking loses two of the original matches in the top five. One smaller area loses one.
+- For 600–1030, shifting the entire five-peak pattern circularly against the 10% crossings recovers all four within **five** frames at 4/431 phases including actual alignment, and within ten at 14/431. These descriptive counts use different tolerances from the table. The observed clip informed the window, processing and late segment. Nonstationarity, cadence and multiple testing prevent a calibrated significance claim.
+- Go Fast is an imperfect control. The same search radius hits limits on 717 pairs. A wider search with a changed crop (radius 40) gives 413 late accepted pairs (correlation ≥0.85 and interior). Two exceed 2.7 px, with a maximum of 3.56. Different flow and no equivalent four turns preclude a matched false alarm rate.
+
+Synchronized independent pod and tracker telemetry or a controlled recording with known target orientation and tracking corrections could distinguish the causes.
 
 ## Replay
-Python 3.12, numpy 2.3.5, opencv-python-headless 5.1.0, scipy 1.17.0. In this folder obtain GIMBAL.wmv from https://raw.githubusercontent.com/MickWest/Gimbal-Analysis/9ec6892/Studies/Katana/source/GIMBAL.wmv (SHA256 78a347be1bd12e28b26ca435d7bd30f4c746e20b34586d3ff1bd074a62e386cd) and GOFAST.wmv from https://www.navair.navy.mil/foia/sites/g/files/jejdrs566/files/2020-04/3%20-%20GOFAST.wmv (c858b22d8370a26d58ec77ba35e95b9ba6f56fa7632258ca8f2bbf2621bcf5a8). axis.csv retains first four columns from Studies/Rotation/results/axis.csv at same West revision. Run python measure.py, python analyze.py, python detail.py, python centroid.py, python control.py. First generates motion.npz, second series.csv. Saved console results combine analyze and detail. Use centroid.txt for largest dark component, not the less selective all-dark baseline in results.txt. High thresholds admit background.
 
-## What survived
-One-based midpoint f uses f-1 to f+1. Track lower clouds x125:375 y275:380 via normalized cross-correlation, radius 14, subpixel quadratic refinement, Gaussian sigma 2. Each displacement component loses its 21-frame median. Rank vector lengths, suppress neighbors closer than 15 frames. Of 1029 centered pairs only 372 and 373 fail correlation 0.85, spanning polarity change. Ignore these for interpretation. The five highest remaining separated peaks in the entire clip match the late ranking. All five have correlation >0.97. Main result:
-frame | residual dx,dy (right,down px) | 10% image-angle crossing | offset
-720 | +0.14,+2.95 | 718 | +2
-815 | +0.78,+2.80 | 813 | +2
-865 | +1.21,+2.84 | 868 | -3
-984 | +7.07,+5.94 | 980 | +4
-1002 | -7.16,-1.02 | none nearby
-The extra peak has a similar horizontal magnitude in reverse, consistent with recovery but no unique cause. Median-filtered patch angle changes just +0.32 degrees across ten frames centered there vs -28.91 at 984. Target centroid shifts left too at thresholds 25-45. Image centroid can change with shape. The 8-tile affine estimates are noisy, with 95th percentile absolute apparent rotation 1.52 deg over late two-frame steps. Do not interpret them as actual pod roll or a passed O5b test.
+From the repository root, run `python graphics/cloud/timing.py` with assertions enabled. It checks the saved [motion table](series.csv) and [angles](axis.csv) with the Python standard library. It checks both rankings and all twelve crossings without decoding footage. The processing variants and Go Fast comparison require the original sources.
 
-The same five neighborhoods appear for median widths 11-41 and a smaller region using 1,2,4 frame steps. Raw tracking loses two matches in top five. One smaller area loses one. Rotation references are from West median5 with published endpoints. Maximum angular speed and 10% crossing are different. Centered filters use future frames. Event times cannot resolve causal ordering.
-For 600-1030, shifting the entire five-peak pattern circularly against fixed crossings recovers all four within 5 frames at 4/431 phases including actual alignment, 14/431 at 10. These are descriptive counts. Window, processing and late segment were informed by the observed clip. Nonstationarity, cadence, estimator choice and multiple testing prevent a calibrated significance claim.
-Go Fast is an imperfect control. Same search radius hits limits on 717 pairs. Wider search with changed crop (radius 40) gives 413 late accepted pairs (correlation >=0.85 and interior). Two exceed 2.7 px, max 3.56. -1 means empty. Differing flow and no equivalent four turns preclude a matched false alarm rate.
-Next discriminant would be synchronized independent pod/tracker telemetry or a controlled recording with known target orientation and tracking corrections.
+For source replay use Python 3.12, NumPy 2.3.5, opencv-python-headless 5.1.0 and SciPy 1.17.0. In this folder obtain the following files.
+
+- [GIMBAL.wmv](https://raw.githubusercontent.com/MickWest/Gimbal-Analysis/9ec6892/Studies/Katana/source/GIMBAL.wmv) · SHA-256 `78a347be1bd12e28b26ca435d7bd30f4c746e20b34586d3ff1bd074a62e386cd`
+- [GOFAST.wmv](https://www.navair.navy.mil/foia/sites/g/files/jejdrs566/files/2020-04/3%20-%20GOFAST.wmv) · SHA-256 `c858b22d8370a26d58ec77ba35e95b9ba6f56fa7632258ca8f2bbf2621bcf5a8`
+
+The included axis.csv retains the first four columns from [West's table](https://github.com/MickWest/Gimbal-Analysis/blob/9ec6892/Studies/Rotation/results/axis.csv). Run the commands below in this folder. The first creates motion.npz and the second replaces series.csv. For the largest dark component use the output of centroid.py. The all-dark baseline printed by detail.py also admits background at high thresholds.
+
+```sh
+python measure.py
+python analyze.py
+python timing.py
+python detail.py
+python centroid.py
+python control.py
+```

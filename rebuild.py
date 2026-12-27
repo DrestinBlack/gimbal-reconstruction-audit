@@ -23,6 +23,13 @@ def rebuild(source):
     ground = np.c_[obs,np.zeros(len(f))]
     r = ((8*rays[0,:2]-obs)@normal)/(rays[:,:2]@normal)
     linear = np.linspace(8,r[-1],len(r))
+    # Check the change in imposed sweep rate on either side of model label 131.
+    j = np.flatnonzero(f[ok] == 131).item()
+    rates = .35 * 30 * np.diff(n[ok]) / np.diff(f[ok])
+    np.testing.assert_allclose(rates[j-1:j+1], [.175, .13125])
+    i = np.flatnonzero(f == 131).item()
+    dv = linear[i]*1852*np.cos(el[i])*abs(rates[j]-rates[j-1])*rad
+    assert 11.1 < dv < 11.2 and 3.39 < 3*dv/9.80665 < 3.41
     # Reproduce the historical discrete heading search separately for timing.
     grid = [8.]
     for i in range(1,len(f)):

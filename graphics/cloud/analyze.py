@@ -1,18 +1,20 @@
 import numpy as n
 from scipy.ndimage import median_filter
+from timing import FRACTIONS, MIN_CORRELATION, crossings
 D=n.load('motion.npz')
 axis=n.genfromtxt('axis.csv',delimiter=',',skip_header=1)[:,3]
 def residual(d,w=21):
  return d-median_filter(d,size=(w,1),mode='nearest')
-def peaks(a,t,lo=600,sep=15):
+def peaks(a,t,lo=600,sep=15,correlation=None):
  p=[]
  for i in n.argsort(-a):
+  if correlation is not None and correlation[i]<MIN_CORRELATION:continue
   if t[i]>=lo and all(abs(i-j)>=sep for j in p):p.append(int(i))
  return p
 def score(d,w=21):return n.linalg.norm(residual(d[:,:2],w),axis=1)
 if __name__=='__main__':
- for f in [.1,.25,.5]:
-  ons=[next(i for i in range(l,l+80) if axis[i-1]<=x+(y-x)*f) for l,x,y in [(700,50.22,40.83),(800,41.59,24.09),(850,24.09,-41.14),(960,-41.14,-64.97)]]
+ for f in FRACTIONS:
+  ons=crossings(axis,f)
   print(f,ons)
   if f==.1:ref=n.array(ons)
  for name in ['raw','blur1','blur2','blur3','area0','area1','area2','lag1','lag2','lag4']:
@@ -20,7 +22,8 @@ if __name__=='__main__':
   a=score(d);p=peaks(a,t)
   print(name,t[p[:5]],a[p[:5]].round(2))
   if name=='blur2':
-   pp=peaks(a,t,1);print('whole',t[pp[:12]],a[pp[:12]].round(2),d[pp[:12],2].round(2))
+   pp=peaks(a,t,1,correlation=d[:,2])
+   print('whole, correlation filtered',t[pp[:12]],a[pp[:12]].round(2),d[pp[:12],2].round(2))
    for lo in [400,600,700]:
     q=t[peaks(a,t,lo)[:5]];N=1031-lo
     dist=n.abs((q[None,:,None]+n.arange(N)[:,None,None]-ref)%N)

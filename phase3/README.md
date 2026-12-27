@@ -1,6 +1,6 @@
 # Phase 3 | Can we recover a known flight?
 
-Alex Boge • 26 December 2026 • Edition 0.5 • Exploratory, AI-assisted analysis
+Alex Boge • 26 December 2026 • Edition 0.5, forecasts updated in 0.9 • Exploratory, AI-assisted analysis
 
 **A direction change in a reconstructed path can come from the assumed distance and ground line.** We generated a straight flight and reconstructed it twice. Both positions lie on the same horizontal bearing at every sample. The closer solution doubles back. This demonstrates an ambiguity in a horizontal reconstruction. It does not identify the Navy target or disprove reported radar observations.
 
@@ -8,13 +8,13 @@ Alex Boge • 26 December 2026 • Edition 0.5 • Exploratory, AI-assisted anal
 
 ## A reproducible counterexample
 
-[Example](example.py) uses the observer track in [our archived reconstruction](../data/geometry.csv). We fitted a straight, constant-speed track to the 104 **modeled horizontal bearings**. The optimum reaches our 650-knot ground speed ceiling and starts at 41.106 NM horizontally. Its RMS angular difference from those modeled bearings is 0.01763° and its maximum difference is 0.04035°. The input is already a reconstruction, so these residuals do not measure agreement with raw pixels.
+[Example](example.py) uses the observer track in [our archived reconstruction](../data/geometry.csv). We fitted a straight, constant-speed track to the 104 **modeled horizontal bearings**. The fitted speed reaches our 650-knot ground speed ceiling and starts at 41.106 NM horizontally. Its RMS angular difference from those modeled bearings is 0.01763° and its maximum difference is 0.04035°. The input is already a reconstruction, so these residuals do not measure agreement with raw pixels.
 
 We then discarded the reference bearings and used those from the synthetic flight. At each step we searched slant ranges in increments of 0.0001 NM within about 0.05 NM of the preceding solution. We used an initial 8 NM, a ground line at −20° and the assumed elevation schedule from [Peings and von Rennenkampff’s code](https://github.com/ypeings/Gimbal-UAP/blob/0ed79b37dafc5f263ee24102ba7cc41310e5180f/Gimbal_LoS_main.py#L161). The grid implementation agrees with the archived reference ranges to within 0.001 NM before the substitution.
 
 The inferred track advances at about 301 knots over the first three seconds and retreats at 139 knots over the final three. It peaks at model time 25.33 s. The endpoint is 6.938 NM. The input flight keeps going straight. The two **horizontal** directions agree by construction. Their depression angles differ by up to 0.133° in the flat example. We did not fit thermal signatures, range telemetry, the cloud panorama or witness descriptions. The near line was motivated by crew accounts. Independent confirmation of that line and distance would change the interpretation.
 
-[104 positions](example.csv) • [Fit limits](fit.csv) • [77 distance and heading choices](line_sensitivity.csv) • [Curvature check](curved.csv)
+[104 positions](example.csv) • [Full-record fit](fit.csv) • [77 distance and heading choices](line_sensitivity.csv) • [Curvature check](curved.csv)
 
 [Curved Earth replay](curved.py) moves the target along a great circle at fixed radius and projects the observer onto a sphere. We also tried an effective radius of 7/6 and a near-flat limit, with observer velocity errors of ±30 knots along two axes. All retained the sign change under the imposed line. Zero-offset rows repeat for both axes. These are sensitivity scenarios, not estimates of actual refraction or wind.
 
@@ -37,15 +37,17 @@ Starting directions range from −55° to −52°. Distant ranges are 20–50 NM
 
 ## Can a model predict later directions?
 
-[Forecast](forecast.py) fits three parameters per family to early modeled bearings. Straight families fit initial distance, heading and speed. A restricted reversal fits distance, initial speed and stop time with constant acceleration along −20°. All use a common first direction, bounded least squares and three initial guesses. Smaller future RMS error is better.
+These scores replace the earlier comparison and the separate 84-row fit, which used bearings interpolated across the cutoff. The 104-row [synthetic example](example.py) and its generated flight are unchanged.
 
-| Samples used out of 104 | Distant straight | Nearby straight | Nearby reversal |
-|---|---:|---:|---:|
-| 64 | 0.122° | 2.373° | 0.637° |
-| 74 | 0.095° | 2.302° | 0.530° |
-| 84 | 0.065° | 1.925° | 0.417° |
+[Forecast](forecast.py) now uses the [same anchor-only method](../review/CONCLUSIONS.md#does-the-earlier-forecast-pick-a-winner) as the five-family review. Only the 20 populated sweep entries enter fitting and scoring. All three families use the first bearing, a 650-knot initial speed ceiling and three starting guesses. Straight flights fit horizontal distance, ground speed and heading. The restricted reversal fits distance, initial speed and stop time along −20° with constant acceleration. Entries are RMS errors on later modeled bearings given the observer track.
 
-The distant model performed best here. It hit the speed ceiling each time. The near models reached their 10 NM limit. The reversal here is more restricted than a free range at every step. The underlying bearings were processed using the recording, and earlier work was known. This is an internal forecast exercise. [All fits](forecast.csv) • [Earlier cloud-based comparisons](../tests2026/README.md)
+| Last fitted label | Anchors fitted / scored | Distant straight | Nearby straight | Restricted reversal |
+|---:|---:|---:|---:|---:|
+| 601 | 15 / 5 | 0.1454° | 2.6199° | 0.7317° |
+| 671 | 16 / 4 | 0.1313° | 2.6517° | 0.6821° |
+| 741 | 17 / 3 | 0.0932° | 2.6885° | 0.5991° |
+
+The distant straight fit has the lowest error among these three families at each split. A more flexible reversal does better at the last split in the expanded comparison. The small, overlapping sets and prior knowledge of the recording limit interpretation. [All nine fits](forecast.csv) • [Separate cloud comparisons](../tests2026/README.md)
 
 ## Could the leveling procedure invent a pan?
 

@@ -1,12 +1,14 @@
 # Reproduction guide
 
-Start at the repository root. Do not use Python optimization flags, which disable assertions. No script downloads data. No GPU is required.
+Start at the repository root. Do not use Python optimization flags, which disable assertions. The checks below run offline with their stated inputs. The optional [early data helper](early/inputs.py) downloads two public CSVs if absent and checks their hashes. No GPU is required.
 
 ## Offline check
 
 Run `python verify.py` with stock Python 3.10+. Expect minimum interval airspeeds 33.54 and 226.18 kt, ground and air window centers 751 and 931, and an area-based closure of 6.75%. Run `sha256sum -c SHA256SUMS` on Linux to check the packaged files.
 
-The check reconstructs both paths from the same rays. It verifies that the curved ranges interpolate between the analytic endpoints, all ranges place the target on the specified rays, and every curved interval makes positive ground progress. It tests window centers and within-mode area changes. It does not independently establish the rays.
+The check reconstructs both paths from the same rays. It verifies that the curved ranges interpolate between the analytic endpoints, all ranges place the target on the specified rays, and every curved interval makes positive ground progress. It checks the lateral bound at label 771, window centers and within-mode area changes. It does not independently establish the rays.
+
+Additional offline checks use the saved tables. With stock Python run `python graphics/cloud/timing.py`, `python limits/verify.py` and `python tests2026/verify_extra.py`. With NumPy run `python tests2026/projection.py`. With NumPy and SciPy run `python review/check_forecast.py` to check the original sweep splits and all saved forecast scores without running an optimizer. The [forecast guide](review/CONCLUSIONS.md#does-the-earlier-forecast-pick-a-winner) covers refitting.
 
 ## Source-level replay
 

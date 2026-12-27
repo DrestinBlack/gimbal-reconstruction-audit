@@ -1,8 +1,8 @@
 # Can the change in image size pick a flight path?
 
-Alex Boge · 27 December 2026 · Technical review 0.6 · Exploratory, AI-assisted analysis
+Alex Boge · 27 December 2026 · Technical review 0.9 · Exploratory, AI-assisted analysis
 
-**A path that nearly matches the early growth fails the later check.** All 101 paths here start at 8 nautical miles (NM), use the same 104 modeled viewing directions and end at 6.933 NM. We changed only the intervening distances. Even the smallest predicted black-hot increase is almost five times the measured increase under a simple constant-area model.
+**A path that nearly matches the early growth misses the later measurement under a fixed projected area assumption.** All 101 paths here start at 8 nautical miles (NM), use the same 104 modeled viewing directions and end at 6.933 NM. We changed only the intervening distances. The smallest predicted black-hot increase across the 101 paths is 19.53%. The measured increase depends on where we draw the edge.
 
 ![Measured area versus predictions for 101 paths](comparison.png)
 
@@ -13,13 +13,18 @@ We repeated [Mick West's within-polarity comparison](https://github.com/MickWest
 | Change in image area | White-hot | Black-hot |
 |---|---:|---:|
 | Observed at half peak contrast | +8.85% | +4.02% |
+| Observed at one tenth of peak contrast | +6.79% | +0.95% |
 | Straight ground line | −5.05% | +38.78% |
 | Curved path with linear range | +9.41% | +19.53% |
 | Closest early match among the 101 | +8.93% | +20.09% |
 
-Every range history is (1 − w) times the straight-line range plus w times the curved-path range at each sample. We swept w from 0 to 1 by 0.01. The best early value was 0.97. The black-hot interval did not select that weight. We had already seen both segments, so this is a retrospective check. The white-hot agreement by itself would be misleading.
+Every range history is (1 − w) times the straight-line range plus w times the curved-path range at each sample. We swept w from 0 to 1 by 0.01. The closest white-hot fit at half contrast used w = 0.97. The black-hot interval did not select that weight. We had already seen both segments, so this is a retrospective check. The white-hot agreement by itself would be misleading.
 
 For a small resolved source with fixed projected emitting area and a stable imaging response, apparent area scales as 1/r². We compared the ratio of median areas in the last and first 30 valid frames of each polarity separately. Zero-based frames 2–31 and 341–370, then 375–404 and 1001–1030. Geometry labels equal frame plus one. Interpolate slant range linearly between geometry samples. The threshold change across polarities is excluded. [Growth table](growth.csv) includes 15 and 50 frames, two contrast cutoffs and the extra multiplicative change needed in effective area, computed as 100 × (observed ratio / predicted ratio − 1).
+
+In the same black-hot windows, matching the half-contrast result would require an effective area reduction of **25.05%** for the straight ground line or **12.98%** for the curved path. At one tenth contrast the reductions would be 27.26% and 15.54%. These are the adjustments needed to reconcile window ratios. They do not measure a physical change in the source or establish whether that change is plausible.
+
+[West's white-hot dimension measurements](https://github.com/MickWest/Gimbal-Analysis/blob/ed763c234c51dc748f75d0618f3646c1b5d9c87c/Claims/Growth.md#does-magnification-alone-explain-the-change) give +7.08% along the long axis and −0.34% across it at half contrast. Pure magnification of a fixed resolved shape would scale both dimensions equally. This is a reason to question the imaging assumption even where the area ratio agrees.
 
 ### A bound without a constant mixing weight
 
@@ -49,7 +54,7 @@ Scalar speed change differs from acceleration during a turn. At full sampling th
 
 ## What turns in the first 20 seconds?
 
-[West's axis measurements](../graphics/cloud/axis.csv) give **3.46° clockwise** drift of the patch relative to the delivered frame. His cloud streaks turn **18.62° clockwise**. Subtracting gives **−15.16°**. This repeats West's published measurement using his tables, not a second extraction from Navy pixels.
+[West's axis measurements](../graphics/cloud/axis.csv) give **3.46° clockwise** drift of the patch relative to the delivered frame. His cloud streaks turn **18.62° clockwise**. Subtracting gives **−15.16°**. These numbers reuse his tables. His [within-polarity checks](https://github.com/MickWest/Gimbal-Analysis/blob/ed763c234c51dc748f75d0618f3646c1b5d9c87c/Studies/Rotation/docs/Method.md#time-and-reference-angles) also show positive changes, +2.27° in white-hot and +1.25° in early black-hot. Those checks use different windows and should not be added to estimate the full drift.
 
 We split frames 0–599 into twenty 30-frame bins, using 30 patch angles (one missing at frame 371) and six streak readings per bin. Each rule starts at the first median. Predicting a fixed patch angle in the display gives 2.32° RMS error over the remaining 19 bins. Predicting a patch that turns one-for-one with cloud streaks gives 9.36°. [Bin data](drift.csv). Different cloud formations pass through the field. Their local slopes need not track camera roll. The errors are descriptive, with no significance threshold.
 
@@ -69,9 +74,9 @@ We used the principal axis of the central connected component at 35, 45, 55 and 
 
 ### Which optical claim survives?
 
-A perfectly fixed image angle misses the early drift. A single shared rotation acting on two fixed patterns preserves their relative angle, unlike the observed change. Neither rule covers optical responses that rotate relative to the scene. A glare model must predict that relative change independently to settle the issue. Fitting the observed angle as an input cannot test that prediction.
+A perfectly fixed measured angle misses the early drift. A single shared rotation acting on two fixed patterns preserves their relative angle. The cloud streaks can sample different patterns, and the patch outline can change with contrast. The observed difference alone cannot decide whether the source or optics rotated. An independent prediction would require information beyond the measured patch angles.
 
-[HeraldOTSS's optical study](https://github.com/HeraldOTSS/UAP-Reconstructions/tree/f3bc228c52103aa4e17ce07a46717b7fa42717eb/Gimbal/02-Optical-Rotation) addresses the outline given orientation. [West's newer simulations](https://github.com/MickWest/Gimbal-Analysis/tree/ed763c234c51dc748f75d0618f3646c1b5d9c87c/GlareShape) test cloud detail and a changing outline. His strongest combined example preserves 94% of fine cloud contrast but misses early tip growth, some rounding and core shape. We reviewed those reports without rerunning their optical simulations. A calibrated pod and derotator history or a known-source recording under the same operating conditions would allow a stronger test. Glare, physical rotation and a mixture remain open.
+[HeraldOTSS's optical study](https://github.com/HeraldOTSS/UAP-Reconstructions/tree/f3bc228c52103aa4e17ce07a46717b7fa42717eb/Gimbal/02-Optical-Rotation) addresses the outline given orientation. In [West's two-disk study](https://github.com/MickWest/Gimbal-Analysis/blob/ed763c234c51dc748f75d0618f3646c1b5d9c87c/GlareShape/README.md#what-happens-to-the-clouds), one combined fit retains **94%** of the earlier fine cloud contrast through the turn. The late contrast is **82%** of that in a round optical control. Both ratios concern reconstructed skies at 10–20 pixel scales. The model misses early tip growth, some rounding and core shape. Our [point-source replay](../limits/README.md) separately tested orientation and did not measure cloud contrast. A calibrated pod and derotator history or a known-source recording under the same operating conditions would allow a stronger test. Glare, physical rotation and a mixture remain open.
 
 ## Reproduce
 

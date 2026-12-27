@@ -21,6 +21,28 @@ def speeds(P,air):
     return [hypot(*[(b[j]-a[j])*10800-air*wind[j] for j in range(2+air)])
             for a,b in zip(P,P[1:])]
 
+def check_forward_limit(line, dx, dy, d):
+    """A necessary cross-track displacement at one label, with fixed endpoints."""
+    i = next(j for j, r in enumerate(rows) if r[0] == 771)
+    ex, ey = dx/d, dy/d
+    ux, uy = rows[i][4:6]
+    px, py = (line[i][j] - line[-1][j] for j in (0, 1))
+    beyond = px*ex + py*ey
+    along = ux*ex + uy*ey
+    assert beyond > 0 and along > 0
+    limit = rows[i][7] - beyond/along
+    lateral = beyond * abs(ex*uy - ey*ux) / along
+    # Check the limiting point directly in ground coordinates.
+    qx = rows[i][1] + limit*ux - line[-1][0]
+    qy = rows[i][2] + limit*uy - line[-1][1]
+    assert abs(qx*ex + qy*ey) < 1e-10
+    assert abs(hypot(qx, qy) - lateral) < 1e-9
+    assert abs(limit-7.449456) < 1e-6 and abs(lateral-0.162933) < 1e-6
+    assert rows[i][8] < limit < rows[i][7]
+    print('Label 771: overshoot %.6f NM, maximum advancing range %.6f NM, '
+          'minimum lateral offset %.2f m' % (beyond, limit, 1852*lateral))
+
+
 def verify():
     line,curve = path(7),path(8)
     for i in [0,-1]:
@@ -32,6 +54,7 @@ def verify():
             assert dist([v/hypot(*delta) for v in delta],r[4:7])<1e-10
     dx,dy = [a-b for a,b in zip(line[-1][:2],line[0][:2])]
     d = hypot(dx,dy)
+    check_forward_limit(line, dx, dy, d)
     for P in (line,curve):
         forward = [((b[0]-a[0])*dx+(b[1]-a[1])*dy)*10800/d for a,b in zip(P,P[1:])]
         cross = [((x-line[0][0])*dy-(y-line[0][1])*dx)/d for x,y,z in P]

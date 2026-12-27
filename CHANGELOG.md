@@ -1,5 +1,9 @@
 # Changes
 
+## 0.9 · 27 December 2026
+
+Updated the [forecasts](review/CONCLUSIONS.md) to split the original sweep measurements before fitting. Corrected the elevation sign in the [Go Fast control](tests2026/README.md#what-did-go-fast-settle) and updated the tables and figures. Added a [lateral bound](COMMENT.md#how-straight-could-an-advancing-path-be) for advancing paths and expanded the timing and optical checks.
+
 ## 0.8 · 27 December 2026
 
 Added [conclusions and forecast sensitivity](review/CONCLUSIONS.md). Allowing a variable speed profile and line heading improves the nearby reversal on later splits and qualifies the earlier forecast result.

@@ -12,7 +12,7 @@ res=[]
 for sec,az0,b0,fr,alt in [(124,45,-.1,-2.56,-2.13),(128,49,-12.11,-2.75,-8.91),(132,49,-14.36,-2.83,-10.19),(137,53,-15.45,-2.97,-10.37),(141,56,-15.98,-3.08,-10.18)]:
  k=np.argmin((A/d+az0)**2+(b/d+b0)**2)
  p=3.6*d/np.cos(b0*d);B=b0*d;a0=-az0*d
- proj=np.arctan2(np.sin(B)*np.cos(a0)+np.cos(B)*np.sin(p)*np.sin(a0),(np.sin(B)*np.sin(a0)-np.cos(B)*np.sin(p)*np.cos(a0))*np.sin(E[k])+np.cos(B)*np.cos(p)*np.cos(E[k]))/d
+ proj=-screen_turn(-B,a0,p,E[k])/d
  j=S[(S['scene']==527)&(S['shift']==1)&(S['strip']==1)]
  z=np.interp(f[k],j['frame']+15,j['raw'])
  res.append([sec,az0,b0,fr,alt,f[k],E[k]/d,proj,z,z+b0+fr,z+alt])

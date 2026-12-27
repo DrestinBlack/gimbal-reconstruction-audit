@@ -1,10 +1,10 @@
 # Gimbal reconstruction audit
 
-**Alex Boge (@alexboge) · Technical review edition 0.8 · 27 December 2026**
+**Alex Boge (@alexboge) · Technical review edition 0.9 · 27 December 2026**
 
 ## [What the recording supports](review/CONCLUSIONS.md)
 
-The imagery alone does not require a physical U-turn or establish extraordinary flight performance. Camera effects could contribute to the apparent rotation. The source and its range remain unresolved. A [forecast sensitivity test](review/CONCLUSIONS.md#does-the-earlier-forecast-pick-a-winner) shows why the earlier advantage for a distant straight path depends on the competing model and how much of the recording it sees.
+The imagery alone does not require a physical U-turn or establish extraordinary flight performance. Camera effects could contribute to the apparent rotation. The source and its range remain unresolved. In the [bearing forecasts](review/CONCLUSIONS.md#does-the-earlier-forecast-pick-a-winner), a distant straight path gives the smallest later errors at the first two cutoffs. A nearby reversal with adjustable heading and speed profile gives the smallest error at the last cutoff, where only three observations remain.
 
 ## [Can a single point produce an image that turns?](limits/README.md)
 
@@ -30,7 +30,7 @@ The [first 20 seconds](early/README.md#what-turns-in-the-first-20-seconds) show 
 
 Using the same Navy frames, our ten-frame optical flow gives **0.358° down with bank plus pitch and 0.027° with projected up**. This closely reproduces [HeraldOTSS’s comparison](https://github.com/HeraldOTSS/UAP-Reconstructions/tree/f3bc228c52103aa4e17ce07a46717b7fa42717eb/Gimbal/03-Range-Argument) with a second tracker. Shorter steps change the sweep. Cloud texture favors projected up early if the streaks are horizontal. The actual camera orientation remains unresolved.
 
-[Endpoint and timing tests](leveling/README.md#archived-match-experiment) extend [Mick West’s timing analysis](https://github.com/MickWest/Gimbal-Analysis/blob/9ec6892/Claims/Tilt.md). Closing at fixed relative height misses the middle of the curve even when the endpoints agree. The published changing-height example fares much better under projected up. Neither comparison establishes range.
+[Endpoint and timing tests](leveling/README.md#archived-match-experiment) extend [Mick West’s timing analysis](https://github.com/MickWest/Gimbal-Analysis/blob/9ec6892/Claims/Tilt.md). Closing at fixed relative height misses the middle of the curve even when the endpoints agree. After a separate endpoint adjustment for each track, the published changing-height example follows the projected-up curve more closely. Neither comparison establishes range.
 
 ## [Gimbal in ten figures](graphics/README.md)
 
@@ -40,7 +40,7 @@ Using the same Navy frames, our ten-frame optical flow gives **0.358° down with
 
 ## Which frame produced Figure A2?
 
-We matched the black-and-white outline in [Peings and von Rennenkampff’s Figure A2](https://arxiv.org/abs/2306.08773v2) to **frame 773** of the Navy recording, counting from zero. All **1,221** positions in the reconstructed 33 × 37 mask agree, including the 236 selected pixels. Only one placement matched within the region and frames searched.
+We matched the black-and-white outline in [Peings and von Rennenkampff’s Figure A2](https://arxiv.org/abs/2306.08773v2) to **frame 773** of the Navy recording, counting from zero. The reconstructed 33 × 37 mask matches at all **1,221** positions. We sampled 440 cells directly from the illustration, including the 236 selected pixels, and restored 781 white margin cells. Only one placement matched within the region and frames searched.
 
 This gives reviewers a concrete way to check what was counted. The illustration alone cannot tell us how the authors processed their eleven measurements or whether they converted area to a linear dimension. That distinction matters. With fixed projected shape, 15% growth implies **6.75% closure for area** or **13.04% for width**. Reversals still occur in the close scenarios we sampled near the smaller closure.
 
@@ -52,7 +52,7 @@ Keep the modeled observer, wind, 104 sightlines and both endpoints of the 8 naut
 
 ![Ground tracks and airspeeds for two reconstructions sharing viewing directions and endpoints](figures/tracks.svg)
 
-The curved alternative turns about 79° in air heading, peaks at **3.11 g** in sampled net acceleration (about 1.35 g with smooth interpolation) and gives up the reported stop and abrupt reversal. The authors had witness-based reasons to consider a straight line. The comparison isolates what the reconstructed directions require. No single aircraft path tested here satisfies every constraint.
+The curved alternative turns about 79° in air heading, peaks at **3.11 g** in sampled net acceleration near a change in the slope of the interpolated bearings and gives up the reported stop and abrupt reversal. With this observer, these sightlines and both endpoints fixed, continuous forward progress requires a [sideways departure of at least about 302 m](COMMENT.md#how-straight-could-an-advancing-path-be) from the ground line at model label 771. The authors had witness-based reasons to consider a straight line. The comparison isolates what the reconstructed directions require. No single aircraft path tested here satisfies every constraint.
 
 ### One-minute offline check
 
@@ -60,7 +60,7 @@ Run `python verify.py` with Python 3.10 or newer. It checks the two supplied tab
 
 ## What does the cloud motion constrain?
 
-In a separate [sensitivity study](tests2026/README.md), the strongest full-recording cloud fit among nine tested constant-rate turns starts at 24 NM. Several other ranges fit closely after refitting camera corrections. Changing the forecast interval changes the ranking. No tested turn matches every sampled azimuth bin. The study includes [two visual comparisons](tests2026/README.md), a Go Fast control and [source-level replay instructions](tests2026/METHODS.md).
+In a separate [sensitivity study](tests2026/README.md), the smallest full-recording cloud error among nine constant-rate turns occurs at 24 NM with adjustable observer speed and at 20 NM with nominal speed. Several other ranges fit closely after refitting camera corrections. Changing the forecast interval changes the ranking. No tested turn matches every sampled azimuth bin. The study includes [two visual comparisons](tests2026/README.md), a [Go Fast control](tests2026/README.md#what-did-go-fast-settle) and [source-level replay instructions](tests2026/METHODS.md).
 
 ## When did the speed minima occur?
 

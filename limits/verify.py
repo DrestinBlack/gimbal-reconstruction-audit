@@ -1,7 +1,9 @@
 """Recompute reported contrasts from saved results. From repository root run python limits/verify.py."""
 from pathlib import Path
 import csv
-import numpy as np
+
+if not __debug__:
+    raise RuntimeError('Run with assertions enabled')
 
 folder = Path(__file__).parent
 def table(path):
@@ -11,6 +13,7 @@ def table(path):
 rows = table('replay.csv')
 assert len(rows)==54
 refs = [r for r in rows if r['test']=='reference']
+assert len(refs) == 18
 print('Exact hashes:',sum(r['hash_check']=='exact' for r in refs), 'of',len(refs))
 for r in refs:
     status = r['hash_check']
@@ -19,10 +22,34 @@ for r in refs:
         y,x=divmod(int(status.split('_')[-1]),428)
         assert not (140<=y<192 and 188<=x<240)
 obs = table('../graphics/cloud/axis.csv')
-for first,last in ((70,540),(767,935)):
+assert [int(r['frame_zero']) for r in obs] == list(range(1031))
+point = {int(r['frame']): r for r in rows if r['test']=='point' and r['moving']=='1'}
+held = {int(r['frame']): r for r in rows if r['test']=='point_axis_held' and r['moving']=='1'}
+assert len(point) == len(held) == 9 and point.keys() == held.keys()
+assert all(float(r['input_deg']) == float(point[70]['input_deg']) for r in held.values())
+
+# Compare the displayed changes and the signed endpoint offsets separately.
+def delta(records, key, start, end):
+    return float(records[end][key]) - float(records[start][key])
+
+offsets = {i: float(point[i]['a50']) - float(obs[i]['median5_deg']) for i in (767, 935, 1020)}
+print('Point minus recorded median (degrees)', offsets)
+assert round(offsets[767], 2) == 2.18 and round(offsets[935], 2) == 2.24
+assert round(offsets[935] - offsets[767], 2) == 0.07
+assert round(offsets[1020] - offsets[935], 2) == -4.11
+
+expected = {
+    (70, 540): (0.44, 1.65, 5.22, 5.41, 0.08),
+    (767, 935): (-80.88, -81.54, -79.15, -81.47, 0.50),
+    (935, 1020): (-21.79, -22.41, -27.41, -26.52, 0.07),
+}
+for (first, last), published in expected.items():
     print(first,last)
-    for key in ['angle_deg','median5_deg']:
-        print(key,float(obs[last][key])-float(obs[first][key]))
+    fields = [(obs, 'angle_deg'), (obs, 'median5_deg'), (point, 'input_deg'),
+              (point, 'a50'), (held, 'a50')]
+    changes = tuple(round(delta(data, key, first, last), 2) for data, key in fields)
+    print('Recorded raw, median, supplied angle, point, held:', changes)
+    assert changes == published, (changes, published)
     for moving in ('1','0'):
         for test in ('point','point_axis_held'):
             by_frame={int(r['frame']):r for r in rows if r['test']==test and r['moving']==moving}

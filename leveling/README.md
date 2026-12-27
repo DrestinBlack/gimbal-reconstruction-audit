@@ -53,6 +53,8 @@ Recompute translations from Herald's ten-frame patches, using his centering, fil
 | Figure 6 | Additive | -6.6740 | +0.07140 | 0.05884 |
 | Figure 6 | Projection | -1.2126 | +0.00573 | 0.00360 |
 
+The offsets above differ for each prediction, so these are comparisons of shape. Before fitting offsets, the [archived projected-up path](paths.csv) at frame 600 is +0.03327°. It lies closer to fixed height (−0.01255°, gap 0.04582°) than to Figure 6 (−0.02885°, gap 0.06212°). At the last frame the unadjusted path ends at +0.02481°, compared with +0.30746° for fixed height and −0.04952° for Figure 6. Matching each endpoint separately changes the frame 600 ranking.
+
 ## Sensitivity and limits
 
 Cross correlation cutoffs 0.65, 0.72, 0.80, 0.85 with all rows or omission of one row (303, 338 or 373 pixels), translation alone or translation with small rotation, and pitch parameters 2, 3.6 and 5 degrees scaled by secant of bank. Of 96 paired settings, 24 lack three initial inliers in at least one interval. No interpolation. See tests.csv for exclusions (omit 0 keeps all rows). These are exploratory perturbations of already archived matches. They supply no confidence intervals.

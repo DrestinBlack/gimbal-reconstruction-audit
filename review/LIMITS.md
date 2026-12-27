@@ -5,7 +5,7 @@ These examples have different inputs. Their favorable features cannot be combine
 | Example | What survives | What remains unresolved |
 |---|---|---|
 | 8 NM, straight ground line | Reversal emerges with the assumed line and close range. Six sampled cases near the area-based closure also reversed. | No direct range series. Airspeed near 34 kt is difficult to explain for an ordinary jet. |
-| 8 NM, curved range interpolation | Same 104 reconstructed rays and endpoints. Positive forward progress. | Drops the reported stop. No aircraft certification. The inherited directions fall outside simple HUD rounding in 41 of 104 comparisons. |
+| 8 NM, curved range interpolation | Same 104 reconstructed rays and endpoints. Positive forward progress. | With those endpoints and rays, any continuously advancing track must leave the ground line by [at least about 302 m](../COMMENT.md#how-straight-could-an-advancing-path-be). Drops the reported stop. No aircraft certification. The inherited directions fall outside simple HUD rounding in 41 of 104 comparisons. |
 | 8 NM, separate constant-speed turns | Moderate modeled loads. All 172 HUD slots fit when observer turn rates are adjusted by up to about 5%. | Adjustments lack independent support. Best independent observer scenarios missed 21 slots. No abrupt SA reversal. |
 | 30 NM, straight | Fitted angles with adjusted observer motion and 0.2 s offset. | Poor footprint history under the same size assumption. |
 | 50 NM, straight | Fitted angles with similar adjustments. Modest footprint growth. | The infrared footprint exceeds twice a nominal Super Hornet span at 50 NM. A flat footprint also performed comparably in black hot. |

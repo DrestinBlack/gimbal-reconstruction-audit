@@ -1,3 +1,4 @@
+from projection import screen_turn
 import numpy as np,itertools
 from scipy.ndimage import median_filter
 d=np.pi/180
@@ -22,7 +23,7 @@ def solve(tas,pitch,we,wn,strip):
  pred=np.arctan2(-np.sin(E)*dot(velocity,unit(h)),dot(velocity,unit(h+np.pi/2)))/d
  P=pitch*d/np.cos(b)
  add=b-np.arctan(np.tan(P)*np.sin(A))
- proj=np.arctan2(np.sin(b)*np.cos(A)-np.cos(b)*np.sin(P)*np.sin(A),(np.sin(b)*np.sin(A)+np.cos(b)*np.sin(P)*np.cos(A))*np.sin(E)+np.cos(b)*np.cos(P)*np.cos(E))
+ proj=screen_turn(b,A,P,E)
  x,y,c=a[:,3+3*strip:6+3*strip].T
  raw=np.arctan2(y,x)/d
  valid=(c>.35)&(x>3)&(x<30)&(abs(y)<20)

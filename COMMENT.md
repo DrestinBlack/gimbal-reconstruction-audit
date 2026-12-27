@@ -1,6 +1,6 @@
 # Gimbal reconstruction audit
 
-Alex Boge · Technical comment 0.2 · 23 December 2026
+Alex Boge · Technical comment · updated for 0.9 · 27 December 2026
 
 ## Question and scope
 
@@ -12,7 +12,7 @@ Peings and von Rennenkampff, [version 2](https://arxiv.org/abs/2306.08773v2), pr
 
 $$1-1/\sqrt{1.15}=0.0675.$$
 
-We found a unique match for the illustrated 33 × 37 binary mask within the defined search. Frame 773, zero-based, gives 236 selected pixels at top left (301, 221) using rounded RGB mean ≤47. We sampled the enlarged cells from the PDF and restored the white margins. We tested every integer placement fitting inside the 100 × 100 window starting at (270, 190) in frames 372–1030. Uniqueness applies only to that search at this threshold. [Replay details](REPRODUCE.md). Mask recovery confirms the illustration. It cannot establish whether the authors converted the full series to a linear measure before applying the distance formula. A clarification of that intermediate step could resolve the discrepancy.
+We found a unique match for the illustrated 33 × 37 binary mask within the defined search. Frame 773, zero-based, gives 236 selected pixels at top left (301, 221) using rounded RGB mean ≤47. The [extraction](pixels.py) samples 20 × 22 cells directly from the PDF. Restoring 781 white margin cells gives the 1,221-cell template. Only 440 cells are sampled individually from the illustration. We tested every integer placement fitting inside the 100 × 100 window starting at (270, 190) in frames 372–1030. Uniqueness applies only to that search at this threshold. [Replay details](REPRODUCE.md). Mask recovery confirms the illustration. It cannot establish whether the authors converted the full series to a linear measure before applying the distance formula. A clarification of that intermediate step could resolve the discrepancy.
 
 We applied the same threshold in recentered crops for all 31 possible eleven-sample sequences spaced 100 native frames apart. Each has seven black-hot samples. First-to-last growth within that segment ranges from 2.94% to 17.97%. The straight 8 NM example under fixed projected area predicts 36.57% to 40.45%. The smallest paired difference exceeds 22 percentage points. These are sensitivity tests, not independent trials. The illustrated frame itself falls outside those schedules. The original extraction cadence and polarity adjustment remain unknown.
 
@@ -55,9 +55,23 @@ Thus the target endpoints coincide and each target lies on the same positive ray
 
 Positive progress over every interval provides a no-reversal construction with piecewise linear interpolation between positions. Intermediate times are unconstrained by this test. Sharp speed changes reflect the interpolated bearings. No claim of aerodynamic feasibility follows. The curved path differs from the straight example in its range history, heading and agreement with reported radar behavior. It cannot disprove that a reversal took place.
 
+### How straight could an advancing path be?
+
+At model label 771 the ground-line solution is already 0.220613 NM beyond the final point along the endpoint chord. A track with nonnegative progress on every interval cannot be past its endpoint at that time. Moving it back along the same sightline also moves it sideways.
+
+Let $e$ be the horizontal unit vector from start to finish, $u$ the horizontal part of the three-dimensional unit sightline at 771, $L$ the ground-line position there, and $F$ the final position. Write $s=(L-F)\cdot e$ and $a=u\cdot e$. Both are positive. Reducing slant range by $q$ leaves along-track excess $s-qa$. Thus $q\ge s/a$. Since $L$ is on the line, the perpendicular distance must satisfy
+
+$$d_\perp \ge \frac{s}{a}|e_x u_y-e_y u_x| = 0.162933\ \mathrm{NM} \approx 302\ \mathrm{m}.$$
+
+The limiting slant range is **7.44946 NM** at that label. Strictly positive progress requires a smaller range. The [archived table](data/geometry.csv) gives 7.724 NM for the line and 7.203 NM for the curved example. [verify.py](verify.py) checks the bound and the limiting point directly. This is a necessary condition at a single sample. Equality need not be attainable over the full track.
+
+A synchronized track with a maximum lateral departure below this bound would exclude continuous forward progress under these fixed endpoints, observer and rays. We have no measured corridor or display precision for the encounter. Different endpoints or directions change the bound. Negative progress would still leave the duration, speed, altitude and shape of a maneuver to be determined.
+
 ### How demanding is the turn?
 
 Air heading changes by about 79°. With positions in nautical miles and samples one third of a second apart, the peak norm of the second difference times 1852 × 9 / 9.80665 is **3.11 g**. This finite difference includes spikes near changes of slope in the piecewise linear bearing input. It cannot resolve instantaneous acceleration at a corner. Uniform wind cancels in the difference. Net acceleration differs from aircraft load factor.
+
+Both [one-third-second forward force peaks](limits/README.md#a-separate-flight-performance-check) occur at label 131. The [sweep entries](https://github.com/ypeings/Gimbal-UAP/blob/0ed79b37dafc5f263ee24102ba7cc41310e5180f/Data_Banking-Az-nFov#L12-L19) advance half a field over 30 frames, then half a field over 40. Linear interpolation changes the sweep rate from 0.175°/s to 0.13125°/s at the join. At the curved example’s 7.865 NM, the angular-rate change alone contributes about 11.1 m/s of transverse velocity change, equivalent to about 3.4 g over one sample interval. This scale estimate isolates one term. Observer motion, range changes and vector projection affect the complete force estimate. The recording does not independently measure that abrupt rate change.
 
 A separate sensitivity run with a natural cubic through the 20 sweep anchors and 40 subdivisions per interval gave about **1.35 g** peak net acceleration. It changed intermediate bearings by up to about 0.0121°. That run is context from the wider project. Only the piecewise result is verified here.
 

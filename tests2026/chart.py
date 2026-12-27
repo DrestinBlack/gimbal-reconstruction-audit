@@ -7,14 +7,14 @@ x=np.genfromtxt('comparison.csv',delimiter=',',names=True)
 fig,axs=plt.subplots(2,1,figsize=(10,7.6))
 fig.subplots_adjust(top=.81,bottom=.14,left=.105,right=.965,hspace=.56)
 fig.text(.046,.938,'How well do turning paths reproduce the clouds?',fontsize=19,weight='bold')
-fig.text(.046,.886,'Combined horizontal and vertical RMS error in pixels. Lower is better. Vertical scales are logarithmic.',fontsize=11)
-for i,(ax,keys,labels,title) in enumerate(zip(axs,[['fit','shared'],['later700','later800']],[['Refit at each range','Reuse West’s 24.33 NM calibration'],['Fit through frame 700','Fit through frame 800']],['Full recording','Later frames only, relative to the last fitted frame'])):
- for k,col,label,marker in zip(keys,['#00796b','#bf5023'],labels,['o','s']):
-  ax.semilogy(np.arange(9),np.hypot(x[k+'X'],x[k+'Y']),color=col,marker=marker,label=label,lw=2)
+fig.text(.046,.886,'Cloud RMS in pixels, log scale. Best fit at 24 NM with adjustable observer speed and 20 NM at nominal speed.',fontsize=11)
+for i,(ax,keys,labels,title) in enumerate(zip(axs,[['fit','shared','fixed'],['later700','later800']],[['Refit observer and roll','West’s 24.33 NM calibration','Nominal observer, refit roll'],['Fit through frame 700','Fit through frame 800']],['Full recording','Later frames only, relative to the last fitted frame'])):
+ for k,col,label,marker in zip(keys,['#00796b','#bf5023','#4969ab'],labels,['o','s','^']):
+  ax.semilogy(np.arange(9),np.hypot(x[k+'X'],x[k+'Y']),color=col,marker=marker,label=label,lw=1.8,ls='--' if k=='fixed' else '-')
  ax.set_xticks(range(9),x['nm'].astype(int))
  ax.set_yticks([1,3,10,30,100]+([300] if i else []),[1,3,10,30,100]+([300] if i else []))
  ax.minorticks_off();ax.grid(axis='y',color='#dce4e9');ax.set_title(title,loc='left',weight='bold',fontsize=12,pad=10)
- ax.legend(frameon=False,loc='upper right',ncol=2,fontsize=9)
+ ax.legend(frameon=False,loc='upper right',ncol=1,fontsize=9)
 axs[1].set_xlabel('Initial slant range (NM), equally spaced cases')
 fig.text(.046,.028,'Exploratory fits to the same recording. The 24.33 NM calibration was fitted on the full clip. No range is identified.',fontsize=10)
 fig.savefig('comparison.svg',metadata={'Date':None});fig.savefig('preview.png',dpi=85)

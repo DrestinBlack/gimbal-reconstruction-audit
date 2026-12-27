@@ -1,25 +1,27 @@
 # Can an infrared image turn when the source has no orientation?
 
-Alex Boge · 27 December 2026 · Technical review 0.7 · Exploratory, AI-assisted
+Alex Boge · 27 December 2026 · Technical review 0.9 · Exploratory, AI-assisted
 
 **Yes, in a fitted optical simulation.** We replaced the source in [Mick West's optical replay](https://github.com/MickWest/Gimbal-Analysis/tree/ed763c234c51dc748f75d0618f3646c1b5d9c87c/GlareShape) with one luminous point at the center of the input array. A point has no long axis. The resulting image does. We then changed one setting between paired runs, allowing the optical axis angle to follow West's fitted schedule or holding it at its first value.
 
 ## What the paired test shows
 
-| Change in apparent axis | Earlier sample, 70 to 540 | Later sample, 767 to 935 |
-|---|---:|---:|
-| Recorded patch, raw single-frame measurements | +0.44° | −80.88° |
-| Recorded patch, five-frame medians | +1.65° | −81.54° |
-| Optical angle supplied to the model | +5.22° | −79.15° |
-| Point, fitted angles | +5.41° | −81.47° |
-| Point, angle held at 43.55° | +0.08° | +0.50° |
+| Change in apparent axis | 70 to 540 | 767 to 935 | 935 to 1020 |
+|---|---:|---:|---:|
+| Recorded patch, raw single-frame measurements | +0.44° | −80.88° | −21.79° |
+| Recorded patch, five-frame medians | +1.65° | −81.54° | −22.41° |
+| Optical angle supplied to the model | +5.22° | −79.15° | −27.41° |
+| Point, fitted angles | +5.41° | −81.47° | −26.52° |
+| Point, angle held at 43.55° | +0.08° | +0.50° | +0.07° |
 
-Frame numbers start at zero. Negative indicates counterclockwise. The table uses the moving footprint option and a threshold of 50% of local peak contrast. These are differences between two samples of an axis modulo 180°, not an angular velocity or an unwrapped rotation history. For the simulated point we measure the long axis of the connected region containing the center in a 52 × 52 crop using its second moments. The [recording angles](../graphics/cloud/axis.csv) use West's separate segmentation. The paired simulation contrast is the primary test. Sub-degree agreement with real imagery should not be interpreted as accuracy.
+Frames start at zero. Negative angles indicate counterclockwise rotation. Each column compares two samples of an axis modulo 180°. For the simulated point we use the moving footprint and the connected region containing the center of a 52 × 52 crop at half local peak contrast. Its second moments give the long axis. The [recording angles](../graphics/cloud/axis.csv) use [West's separate segmentation](https://github.com/MickWest/Gimbal-Analysis/blob/ed763c234c51dc748f75d0618f3646c1b5d9c87c/Studies/Rotation/docs/Method.md#pixel-selection).
+
+**Why the 0.07° agreement in change can mislead.** At frame 767 the simulated point measures 42.22° against a recorded five-frame median of 40.05°. At 935 the values are −39.25° and −41.49°. The offsets of +2.18° and +2.24° nearly cancel when differenced using unrounded values. Over the next available interval, 935 to 1020, the simulated turn exceeds the measured turn by 4.11° in magnitude. These descriptive comparisons share a sample at 935 and use different segmentation methods. They cannot establish sub-degree predictive accuracy.
 
 - **Large turn.** Across thresholds of 35%, 50% and 65% and both moving and frozen beam footprints, the simulated point turns 79.37–81.47° in magnitude. Holding the supplied angle fixed limits the change to less than 0.63° across all six combinations.
 - **Early drift.** The same fitted point model overshoots the early five-frame change. For these samples it gives 4.01–5.64° across the six combinations. The [first 20 seconds study](../early/README.md#what-turns-in-the-first-20-seconds) separately measures +3.46° using different endpoints and 30-frame medians. Do not compare the two intervals as if they had identical endpoints.
 
-The angles supplied to the model were fitted using this event. The large output turn therefore demonstrates a mechanism, **not an independent prediction**. Across time the saved sky, gain, source flux, detector offset and polarity can vary. Within each pair those inputs are identical. Freezing footprint motion differs from freezing the optical angle. Neither control freezes the physical pod of the recording aircraft.
+[West's renderer](https://github.com/MickWest/Gimbal-Analysis/blob/ed763c234c51dc748f75d0618f3646c1b5d9c87c/GlareShape/optics.py#L82-L130) uses the supplied angle in the optical kernel and explicitly rotates the optical response before detector integration. The angle history was fitted using this event. The paired result shows that an unoriented source can yield a turning image given those optics. It does not independently predict the angle history or determine how much of the recorded turn was optical. Across time the saved sky, gain, source flux, detector offset and polarity can vary. Within each pair those inputs are identical. Freezing footprint motion differs from freezing the optical angle. Neither control freezes the physical pod of the recording aircraft.
 
 Marik von Rennenkampff's objection about early drift matters for a pattern assumed perfectly fixed on the delivered display. The observed drift is real at the level of image measurements. A pre-display optical effect can move relative to that display. The available frames alone do not determine how much came from optics, a changing view of the emitter, physical motion or a mixture. An independent optical prediction needs contemporaneous encoder and derotator angles with a validated transfer function, or a calibration from comparable known-source imagery. The file name supplies no such measurement.
 
@@ -56,7 +58,7 @@ The result argues against asserting exact F-22 feasibility. It also prevents rea
 
 ## Run the checks
 
-From the root of this repository, use Python 3.12 with NumPy 2.3.5 and SciPy 1.17.0, with assertions enabled. To check the saved results and repeat the kinematic calculation:
+From the repository root, `python limits/verify.py` checks the saved tables, including the endpoint offsets and final interval, using the Python standard library. To repeat the kinematic calculation first, use Python 3.12 with NumPy 2.3.5 and SciPy 1.17.0, with assertions enabled.
 
 ```sh
 python limits/flight.py
