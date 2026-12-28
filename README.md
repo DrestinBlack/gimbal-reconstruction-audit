@@ -6,6 +6,14 @@
 
 The imagery alone does not require a physical U-turn or establish extraordinary flight performance. Camera effects could contribute to the apparent rotation. The source and its range remain unresolved. In the [bearing forecasts](review/CONCLUSIONS.md#does-the-earlier-forecast-pick-a-winner), a distant straight path gives the smallest later errors at the first two cutoffs. A nearby reversal with adjustable heading and speed profile gives the smallest error at the last cutoff, where only three observations remain.
 
+## What changes if we allow a curved ground track?
+
+Both examples use the same 104 modeled sightlines and the same starting and ending ranges. The orange path follows the reported straight ground line. The teal path lets range change linearly with time and gives up that straight line. This tests whether the viewing directions alone require a reversal. It does not establish which path the object flew.
+
+[![The straight track doubles back 0.221 NM. The curved track advances in all 103 intervals and departs up to 0.400 NM sideways.](figures/Gimbal-Two-Ground-Tracks.png)](figures/Gimbal-Two-Ground-Tracks.png)
+
+At 17 seconds, the white dots on the dashed segment share a viewing direction. The modeled slant ranges are **8.154 NM** on the straight track and **7.472 NM** on the curve. [Plotting code](figures/ground_tracks.py) · [Data](data/geometry.csv) · [Airspeeds and limitations](#do-the-same-viewing-directions-require-a-stop)
+
 ## [Can a single point produce an image that turns?](limits/README.md)
 
 In a replay of Mick West’s fitted optics a point produces an 81.47° turn between frames 767 and 935. Holding the optical angle fixed gives 0.50°. The model receives a fitted angle history and overstates the early drift in the sample comparison. The physical cause remains open. [Aircraft force estimates](limits/README.md#a-separate-flight-performance-check) also depend strongly on sampling.

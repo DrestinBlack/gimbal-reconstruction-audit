@@ -10,6 +10,12 @@ The check reconstructs both paths from the same rays. It verifies that the curve
 
 Additional offline checks use the saved tables. With stock Python run `python graphics/cloud/timing.py`, `python limits/verify.py` and `python tests2026/verify_extra.py`. With NumPy run `python tests2026/projection.py`. With NumPy and SciPy run `python review/check_forecast.py` to check the original sweep splits and all saved forecast scores without running an optimizer. The [forecast guide](review/CONCLUSIONS.md#does-the-earlier-forecast-pick-a-winner) covers refitting.
 
+## Ground-track comparison
+
+Run `python figures/ground_tracks.py` with NumPy and Matplotlib to regenerate the [two-panel plot](figures/Gimbal-Two-Ground-Tracks.png) from `data/geometry.csv`. The 104 samples include interpolated directions. Model time is (frame label minus 1) divided by 30. At each sample the script adds the observer position to the unit sightline multiplied by either `line_nm` or `curve_nm`.
+
+The top panel rotates both horizontal paths to put the common start-to-end direction along the page, with equal scales. The dashed segment at label 511 joins the two positions in ground projection. The lower panel plots signed displacement from the start along that same axis. Its dashed line marks the final displacement. The straight path reaches its sampled maximum at label 771. Font and renderer versions may change PNG bytes.
+
 ## Source-level replay
 
 Use Python 3.12.16 and FFmpeg 7.1.6 for the tested setup. Other decoder or package versions may produce different pixel rounding. Use a virtual environment and install the optional dependencies with `python -m pip install -r requirements.txt`. Keep external inputs outside this repository. Confirm exact bytes before interpreting a disagreement.
