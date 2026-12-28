@@ -1,18 +1,28 @@
 # Gimbal reconstruction audit
 
-**Alex Boge (@alexboge) · Technical review edition 0.9 · 27 December 2026**
+**Alex Boge (@alexboge) · Visual edition 1.0 · 27 December 2026**
 
-## [What the recording supports](review/CONCLUSIONS.md)
+**[Start here · Gimbal in ten questions](visual/README.md)**  ·  [Technical review](review/CONCLUSIONS.md)  ·  [Reproduce the figures](REPRODUCE.md#visual-edition)  ·  [Changes](CHANGELOG.md)
+
+## What the recording supports
 
 The imagery alone does not require a physical U-turn or establish extraordinary flight performance. Camera effects could contribute to the apparent rotation. The source and its range remain unresolved. In the [bearing forecasts](review/CONCLUSIONS.md#does-the-earlier-forecast-pick-a-winner), a distant straight path gives the smallest later errors at the first two cutoffs. A nearby reversal with adjustable heading and speed profile gives the smallest error at the last cutoff, where only three observations remain.
 
 ## What changes if we allow a curved ground track?
 
-Both examples use the same 104 modeled sightlines and the same starting and ending ranges. The orange path follows the reported straight ground line. The teal path lets range change linearly with time and gives up that straight line. This tests whether the viewing directions alone require a reversal. It does not establish which path the object flew.
+Follow the two white dots on the dashed line. The camera points in the same direction at 17 seconds in both examples. The orange path follows the reported straight ground line. The teal path allows a curve while keeping the same 104 modeled directions and both endpoints. Only the orange path doubles back.
 
-[![The straight track doubles back 0.221 NM. The curved track advances in all 103 intervals and departs up to 0.400 NM sideways.](figures/Gimbal-Two-Ground-Tracks.png)](figures/Gimbal-Two-Ground-Tracks.png)
+[![The straight track doubles back 0.221 NM. The curved track advances in all 103 intervals and departs up to 0.400 NM sideways.](visual/01-tracks.png)](visual/01-tracks.png)
 
-At 17 seconds, the white dots on the dashed segment share a viewing direction. The modeled slant ranges are **8.154 NM** on the straight track and **7.472 NM** on the curve. [Plotting code](figures/ground_tracks.py) · [Data](data/geometry.csv) · [Airspeeds and limitations](#do-the-same-viewing-directions-require-a-stop)
+The white dots are **8.154 and 7.472 nautical miles** from the observer. A timed range measurement could distinguish them. Neither path identifies the actual flight. [Plotting code](visual/geometry.py) · [Data](data/geometry.csv) · [Airspeeds and limitations](#do-the-same-viewing-directions-require-a-stop) · [Original comparison](figures/Gimbal-Two-Ground-Tracks.png)
+
+### Explore the visual guide
+
+| [How straight could it be?](visual/README.md#04-how-straight) | [Can optics cause a turn?](visual/README.md#08-image-rotation) | [Which path predicts better?](visual/README.md#09-bearing-forecasts) |
+|:---:|:---:|:---:|
+| [![The 302 m lower bound](visual/04-straightness.png)](visual/README.md#04-how-straight) | [![Point-source replay and fixed-angle control](visual/08-rotation.png)](visual/README.md#08-image-rotation) | [![Forecast errors on later bearings](visual/09-forecasts.png)](visual/README.md#09-bearing-forecasts) |
+
+[All ten figures with data and code](visual/README.md) · [Where 8 NM comes from](visual/README.md#03-reported-range) · [Cloud angles](visual/README.md#06-angled-clouds) · [What remains open](visual/README.md#10-what-remains-open)
 
 ## [Can a single point produce an image that turns?](limits/README.md)
 
@@ -42,9 +52,11 @@ Using the same Navy frames, our ten-frame optical flow gives **0.358° down with
 
 ## [Gimbal in ten figures](graphics/README.md)
 
+The original gallery covers cloud jolts, Navy frames and the first reconstruction checks. The [1.0 guide](visual/README.md) covers the updated comparisons.
+
 [![Measured cloud jolts and apparent rotation](graphics/Gimbal-01-Jolts.png)](graphics/README.md)
 
-[View the complete gallery](graphics/README.md) for the Navy frame comparison, alternative tracks, leveling, range and timing checks.
+[Open the original gallery](graphics/README.md) · [Check the timing markers](graphics/cloud/README.md#timing-sensitivity)
 
 ## Which frame produced Figure A2?
 

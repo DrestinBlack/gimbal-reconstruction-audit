@@ -10,6 +10,16 @@ The check reconstructs both paths from the same rays. It verifies that the curve
 
 Additional offline checks use the saved tables. With stock Python run `python graphics/cloud/timing.py`, `python limits/verify.py` and `python tests2026/verify_extra.py`. With NumPy run `python tests2026/projection.py`. With NumPy and SciPy run `python review/check_forecast.py` to check the original sweep splits and all saved forecast scores without running an optimizer. The [forecast guide](review/CONCLUSIONS.md#does-the-earlier-forecast-pick-a-winner) covers refitting.
 
+## Visual edition
+
+To reproduce [the ten figures](visual/README.md) from the repository root, use Python 3.12 with NumPy 2.3.5 and Matplotlib 3.10.8. The visual guide needs only those two packages and the tables already in the repository. It reads no video, runs no simulations and fits no models.
+
+```sh
+python visual/render.py
+```
+
+For one plot, append a number from 1 to 10. For example, `python visual/render.py 4` draws the sideways bound. The script replaces the requested PNG files in `visual/`. Run the checksum check on the original checkout first. Fonts and renderer builds can change PNG bytes. The plotting code checks key inputs and results, and each caption links to its data and to the underlying analysis. These are presentation checks of existing results. To check the calculations, use the offline commands above.
+
 ## Ground-track comparison
 
 Run `python figures/ground_tracks.py` with NumPy and Matplotlib to regenerate the [two-panel plot](figures/Gimbal-Two-Ground-Tracks.png) from `data/geometry.csv`. The 104 samples include interpolated directions. Model time is (frame label minus 1) divided by 30. At each sample the script adds the observer position to the unit sightline multiplied by either `line_nm` or `curve_nm`.

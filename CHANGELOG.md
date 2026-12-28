@@ -1,5 +1,9 @@
 # Changes
 
+## 1.0 · Visual edition · 27 December 2026
+
+Added a [ten-question visual guide](visual/README.md) with reproducible figures and links to the underlying tables. The first plate updates the presentation of the paired ground tracks. The remaining nine cover range, the straight-line constraint, camera orientation, cloud streaks, dip timing, optics, forecasts and the limits of the evidence. This edition uses the 0.9 results throughout. The technical studies retain their original version labels and the [earlier gallery](graphics/README.md) remains available.
+
 ## 0.9 · 27 December 2026
 
 Updated the [forecasts](review/CONCLUSIONS.md) to split the original sweep measurements before fitting. Corrected the elevation sign in the [Go Fast control](tests2026/README.md#what-did-go-fast-settle) and updated the tables and figures. Added a [lateral bound](COMMENT.md#how-straight-could-an-advancing-path-be) for advancing paths and expanded the timing and optical checks.
