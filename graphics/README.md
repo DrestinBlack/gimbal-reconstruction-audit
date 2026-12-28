@@ -1,6 +1,6 @@
 # Gimbal in ten figures
 
-[Open the 1.0 visual guide](../visual/README.md) for the newer series. This original gallery includes the frame comparisons and jolt measurements.
+[Open the 1.1 visual guide](../visual/README.md) for the newer series. This original gallery includes the frame comparisons and jolt measurements.
 
 Alex Boge (@alexboge) · Figures dated 24 December 2026 · Notes revised 27 December 2026 · [Back to the audit](../README.md)
 

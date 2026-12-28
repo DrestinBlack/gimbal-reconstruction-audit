@@ -3,14 +3,14 @@ import numpy as np
 from style import Page, GOLD, TEAL, INK, MUTED, rows
 
 
-def ten():
+def eleven():
     late = {r["path"]: r for r in rows("early/growth.csv")
             if r["mode"] == "black" and r["width"] == "30" and r["cutoff"] == "L50_area_px"}
     assert late["line_nm"]["observed"] == late["curve_nm"]["observed"]
     values = [float(late["line_nm"]["observed"]), float(late["line_nm"]["predicted"]),
               float(late["curve_nm"]["predicted"])]
     np.testing.assert_allclose(values, [4.02, 38.78, 19.53], atol=.005)
-    p = Page(10, "Conclusions", "What does the recording establish?",
+    p = Page(11, "Conclusions", "What does the recording establish?",
              "The infrared image turns. What caused the turn is still open.",
              "Different tests constrain different parts of the story.")
     findings = [
@@ -38,9 +38,10 @@ def ten():
         p.text(50, 718+(i+.5)*167/3, label, 15, color, True)
         ax.barh(i, value, height=.44, color=color)
         ax.text(value + .9, i, f"{value:.2f}%", va="center", color=color, weight="bold", size=14)
-    p.text(50, 944, "Black-hot video, first and last 30 valid frames. The measured area depends on the image threshold.",
+    p.text(50, 924, "Black-hot area at half contrast, first and last 30 valid frames.", 13, MUTED)
+    p.text(50, 956, "A separate 30 NM straight path also fit image size poorly under the same assumption.",
            14, MUTED, width=900)
     p.save("The source and its distance remain unresolved.",
            "A radar track tied to the infrared source could test the paths.",
            "The public imagery alone does not establish extraordinary flight performance.",
-           "review/CONCLUSIONS.md    /    early/growth.csv    /    M. West")
+           "review/LIMITS.md    /    early/growth.csv    /    M. West")

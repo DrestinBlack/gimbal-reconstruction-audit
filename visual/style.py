@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INK, MUTED, GRID = "#f4f8fb", "#bfd1db", "#2b4354"
 BG, GOLD, TEAL = "#0b1d2c", "#ffb465", "#58e1ce"
 NAMES = ("tracks", "range-test", "range-evidence", "straightness", "leveling",
-         "clouds", "timing", "rotation", "forecasts", "conclusions")
+         "clouds", "timing", "rotation", "forecasts", "cloud-motion", "conclusions")
 mpl.rcdefaults()
 mpl.rcParams.update({"font.family": "DejaVu Sans", "text.color": INK,
                      "axes.labelcolor": MUTED, "lines.solid_capstyle": "round"})
@@ -33,7 +33,7 @@ class Page:
     def __init__(self, index, topic, title, first, second):
         self.index = index
         self.fig = plt.figure(figsize=(10, 11.5), facecolor=BG, dpi=200)
-        self.text(50, 40, f"GIMBAL   /   1.0    /    {index:02d}    {topic.upper()}",
+        self.text(50, 40, f"GIMBAL   /   1.1    /    {index:02d}    {topic.upper()}",
                   12, TEAL, True, width=620)
         self.text(950, 40, "Alex Boge   @alexboge", 12, MUTED, True, "right")
         self.text(47, 96, title, 31, INK, True, width=905)

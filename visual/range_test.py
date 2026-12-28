@@ -20,7 +20,7 @@ def two():
     speed = float(fit["speed_kt"])
     p = Page(
         2, "Range sensitivity", "Does the assumed range matter?",
-        f"In a simulation, one aircraft flew straight at {speed:.0f} knots.",
+        f"Simulated straight flight at {speed:.0f} kt, starting {float(fit['horizontal_nm']):.3f} NM away horizontally.",
         "We fixed the ground line at −20° and used the same bearings at 11 ranges.",
     )
     p.text(50, 251, "Mean ground velocity along the line", 17, INK, True)
@@ -50,7 +50,7 @@ def two():
     p.save(
         "The simulated aircraft never reversed.",
         "The 8 NM reconstruction changes direction.",
-        "Only horizontal bearings match. This test cannot determine the Navy target’s range.",
+        "Only horizontal bearings match. The zero crossing is specific to this simulation, not a general cutoff.",
         "phase3/line_sensitivity.csv  /  phase3/fit.csv",
     )
 

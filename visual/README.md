@@ -1,16 +1,16 @@
-# Gimbal in ten questions
+# Gimbal in eleven questions
 
-**Visual edition 1.0 · Alex Boge (@alexboge) · 27 December 2026**  
+**Expanded visual edition 1.1 · Alex Boge (@alexboge) · 27 December 2026**  
 [Main audit](../README.md) · [Technical conclusions](../review/CONCLUSIONS.md) · [Rebuild the plots](../REPRODUCE.md#visual-edition) · [Original gallery](../graphics/README.md)
 
-The camera shows a direction. How far along that direction should we put the source? The first four figures show why this matters. The next three ask how to level the view. The last three compare optical effects, flight predictions and image growth.
+The camera shows a direction. How far along that direction should we put the source? The first four figures show why this matters. The next three ask how to level the view. The last four compare optical effects, bearing forecasts, cloud motion and image growth.
 
 | Flight and range | Camera and clouds | Tests and conclusions |
 |---|---|---|
 | [01 Two ground tracks](#01-two-ground-tracks) | [05 Camera orientation](#05-camera-orientation) | [08 Image rotation](#08-image-rotation) |
 | [02 Simulated flight](#02-simulated-flight) | [06 Angled clouds](#06-angled-clouds) | [09 Bearing forecasts](#09-bearing-forecasts) |
-| [03 Reported range](#03-reported-range) | [07 Timing of the dip](#07-timing-of-the-dip) | [10 What remains open](#10-what-remains-open) |
-| [04 How straight](#04-how-straight) | | |
+| [03 Reported range](#03-reported-range) | [07 Timing of the dip](#07-timing-of-the-dip) | [10 Cloud motion](#10-cloud-motion) |
+| [04 How straight](#04-how-straight) | | [11 What remains open](#11-what-remains-open) |
 
 Select a figure to open its full-size PNG. NM means nautical miles and kt means knots. Slant range is the direct distance from the observing aircraft to the source. Horizontal range is the distance in a top-down view. A bearing is a horizontal direction.
 
@@ -100,11 +100,21 @@ At the final cutoff the winning reversal starts at the 10 NM upper range limit a
 
 [All five speed ceilings](../review/CONCLUSIONS.md#does-the-earlier-forecast-pick-a-winner) · [Scores](../review/forecast_check.csv) · [Check without refitting](../review/check_forecast.py) · [Plot code](compare.py)
 
-## 10 What remains open
+## 10 Cloud motion
 
-[![The black-hot patch grows by 4.02 percent, compared with 38.78 and 19.53 percent for the straight and curved close examples under a fixed-area assumption. Range and identity remain unresolved.](10-conclusions.png)](10-conclusions.png)
+[![Among nine constant-rate turns, the smallest full-record cloud error occurs at 24 NM with fitted observer speed and 20 NM at nominal speed.](10-cloud-motion.png)](10-cloud-motion.png)
 
-We compare median image areas in the first and last 30 valid black-hot frames at half peak contrast, using West’s measurements. A fixed projected emitting area and stable camera response would make apparent area scale with inverse range squared. Both 8 NM examples predict too much growth under those assumptions. Aspect, optics and processing may change the effective area.
+We compare how well each path reproduces the movement of the cloud background. The left column allows the observing aircraft’s speed to vary by a fitted multiplier. The right fixes that multiplier at one. Each dot combines the horizontal and vertical root mean square errors in pixels using the square root of their squared sum.
+
+The 6–10 NM turns give larger errors in both columns. Several farther ranges fit closely when each model gets separate camera corrections. No tested turn matches every sampled azimuth bin. The two minima do not define a 20–24 NM confidence interval. These full-record fits answer a different question from the bearing forecasts in Figure 09.
+
+[Cloud study and attribution](../tests2026/README.md) · [Methods](../tests2026/METHODS.md) · [Nine fits](../tests2026/comparison.csv) · [Plot code](cloud_motion.py)
+
+## 11 What remains open
+
+[![The black-hot patch grows by 4.02 percent, compared with 38.78 and 19.53 percent for the straight and curved close examples under a fixed-area assumption. Range and identity remain unresolved.](11-conclusions.png)](11-conclusions.png)
+
+We compare median image areas in the first and last 30 valid black-hot frames at half peak contrast, using West’s measurements. A fixed projected emitting area and stable camera response would make apparent area scale with inverse range squared. Both 8 NM examples predict too much growth under those assumptions. A [separate straight path starting at 30 NM](../review/LIMITS.md) also fit the image size history poorly under the same assumption. Aspect, optics and processing may change the effective area.
 
 A synchronized radar track tied to the infrared source could test the competing paths. Independent pod telemetry or a calibrated replay could test whether the optics predict the observed turn. The available imagery alone does not establish extraordinary flight performance.
 

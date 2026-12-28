@@ -1,5 +1,9 @@
 # Changes
 
+## 1.1 · Expanded visual edition · 27 December 2026
+
+[Figure 02](visual/02-range-test.png) now gives the simulated horizontal starting distance and explains the scope of the zero crossing. [Figure 10](visual/10-cloud-motion.png) compares cloud motion across nine starting ranges. The [conclusions](visual/11-conclusions.png) now include the separate 30 NM image-size result. The underlying tables and technical findings are unchanged.
+
 ## 1.0 · Visual edition · 27 December 2026
 
 Added a [ten-question visual guide](visual/README.md) with reproducible figures and links to the underlying tables. The first plate updates the presentation of the paired ground tracks. The remaining nine cover range, the straight-line constraint, camera orientation, cloud streaks, dip timing, optics, forecasts and the limits of the evidence. This edition uses the 0.9 results throughout. The technical studies retain their original version labels and the [earlier gallery](graphics/README.md) remains available.

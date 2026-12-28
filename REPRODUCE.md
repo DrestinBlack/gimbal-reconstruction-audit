@@ -12,13 +12,13 @@ Additional offline checks use the saved tables. With stock Python run `python gr
 
 ## Visual edition
 
-To reproduce [the ten figures](visual/README.md) from the repository root, use Python 3.12 with NumPy 2.3.5 and Matplotlib 3.10.8. The visual guide needs only those two packages and the tables already in the repository. It reads no video, runs no simulations and fits no models.
+To reproduce [the eleven figures](visual/README.md) from the repository root, use Python 3.12 with NumPy 2.3.5 and Matplotlib 3.10.8. The visual guide needs only those two packages and the tables already in the repository. It reads no video, runs no simulations and fits no models.
 
 ```sh
 python visual/render.py
 ```
 
-For one plot, append a number from 1 to 10. For example, `python visual/render.py 4` draws the sideways bound. The script replaces the requested PNG files in `visual/`. Run the checksum check on the original checkout first. Fonts and renderer builds can change PNG bytes. The plotting code checks key inputs and results, and each caption links to its data and to the underlying analysis. These are presentation checks of existing results. To check the calculations, use the offline commands above.
+For one plot, append a number from 1 to 11. For example, `python visual/render.py 4` draws the sideways bound. The script replaces the requested PNG files in `visual/`. Run the checksum check on the original checkout first. Fonts and renderer builds can change PNG bytes. The plotting code checks key inputs and results, and each caption links to its data and to the underlying analysis. These are presentation checks of existing results. To check the calculations, use the offline commands above.
 
 ## Ground-track comparison
 

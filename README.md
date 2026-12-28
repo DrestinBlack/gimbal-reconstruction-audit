@@ -1,8 +1,8 @@
 # Gimbal reconstruction audit
 
-**Alex Boge (@alexboge) · Visual edition 1.0 · 27 December 2026**
+**Alex Boge (@alexboge) · Expanded visual edition 1.1 · 27 December 2026**
 
-**[Start here · Gimbal in ten questions](visual/README.md)**  ·  [Technical review](review/CONCLUSIONS.md)  ·  [Reproduce the figures](REPRODUCE.md#visual-edition)  ·  [Changes](CHANGELOG.md)
+**[Start here · Gimbal in eleven questions](visual/README.md)**  ·  [Technical review](review/CONCLUSIONS.md)  ·  [Reproduce the figures](REPRODUCE.md#visual-edition)  ·  [Changes](CHANGELOG.md)
 
 ## What the recording supports
 
@@ -22,7 +22,7 @@ The white dots are **8.154 and 7.472 nautical miles** from the observer. A timed
 |:---:|:---:|:---:|
 | [![The 302 m lower bound](visual/04-straightness.png)](visual/README.md#04-how-straight) | [![Point-source replay and fixed-angle control](visual/08-rotation.png)](visual/README.md#08-image-rotation) | [![Forecast errors on later bearings](visual/09-forecasts.png)](visual/README.md#09-bearing-forecasts) |
 
-[All ten figures with data and code](visual/README.md) · [Where 8 NM comes from](visual/README.md#03-reported-range) · [Cloud angles](visual/README.md#06-angled-clouds) · [What remains open](visual/README.md#10-what-remains-open)
+[All eleven figures with data and code](visual/README.md) · [Where 8 NM comes from](visual/README.md#03-reported-range) · [Cloud angles](visual/README.md#06-angled-clouds) · [Cloud motion](visual/README.md#10-cloud-motion) · [What remains open](visual/README.md#11-what-remains-open)
 
 ## [Can a single point produce an image that turns?](limits/README.md)
 
@@ -52,7 +52,7 @@ Using the same Navy frames, our ten-frame optical flow gives **0.358° down with
 
 ## [Gimbal in ten figures](graphics/README.md)
 
-The original gallery covers cloud jolts, Navy frames and the first reconstruction checks. The [1.0 guide](visual/README.md) covers the updated comparisons.
+The original gallery covers cloud jolts, Navy frames and the first reconstruction checks. The [1.1 guide](visual/README.md) covers the updated comparisons.
 
 [![Measured cloud jolts and apparent rotation](graphics/Gimbal-01-Jolts.png)](graphics/README.md)
 
