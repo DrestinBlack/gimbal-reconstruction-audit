@@ -1,5 +1,16 @@
 # Changes
 
+## 1.2 · Camera geometry, flight and image shape · 2 January 2027
+
+[Four visual comparisons](v1.2/README.md) connect the measured turn with camera geometry, cloud motion, flight demands and event timing. A [six-page report](v1.2/Gimbal-1.2-Closing-Report.pdf) summarizes the results. The [illustrated appendix](v1.2/APPENDIX.md) covers the first ten tests. All [15 tests](v1.2/REPRODUCE.md#map) include data and instructions.
+
+- An ideal camera model predicted the net image turn within 0.43° under the nominal assumptions. It missed the strongest 15-frame swing.
+- We compared five trajectories with eight optical settings each. Twenty of the 40 combinations fell inside the measured area-change span. None matched the change in axis ratio.
+- The flight calculations check two close reversals against two hypothetical aircraft models. The timing comparison distinguishes a reversal from minimum airspeed and tests four definitions of image-turn onset.
+- A horizontal cut through the image centroid gives clockwise changes for both portions over the first 600 frames. [Test 6](v1.2/APPENDIX.md#6-do-the-halves-lean-in-opposite-directions) documents how a left/right split can give opposite signs.
+
+The 1.1 figures and earlier numerical results remain available. The new checks use the same released recording. No new radar or calibrated optical measurements are implied.
+
 ## 1.1 · Expanded visual edition · 27 December 2026
 
 [Figure 02](visual/02-range-test.png) now gives the simulated horizontal starting distance and explains the scope of the zero crossing. [Figure 10](visual/10-cloud-motion.png) compares cloud motion across nine starting ranges. The [conclusions](visual/11-conclusions.png) now include the separate 30 NM image-size result. The underlying tables and technical findings are unchanged.

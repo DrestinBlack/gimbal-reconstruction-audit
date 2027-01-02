@@ -4,6 +4,17 @@ The investigation was independently directed. The follow-up used published input
 
 **Correction to 0.1.** Mick West [raised the timing issue](https://github.com/ypeings/Gimbal-UAP/issues/1) on 21 December 2026 at 05:03 UTC. Our 22 December archive contained the issue and our review discussed it. We omitted his credit when preparing the first repository version. That was our error. Our contribution here is a replay of the window calculation. [Peings’s response](https://x.com/The_Cholla/status/2135476107541438935) is material to its interpretation.
 
+## Version 1.2
+
+The [closing tests](v1.2/README.md) reuse one recording and several previously fitted inputs. We distinguish checks of published results from comparisons based on our own measurements. The underlying work is credited below.
+
+- [Peings and von Rennenkampff](https://arxiv.org/abs/2306.08773v2) provide the reconstruction, range argument, sightlines and Figure A2. The horizontal reversal is a calculated property of a candidate path. Its modeled time does not supply an independent radar timestamp.
+- [Mick West’s rotation study](https://github.com/MickWest/Gimbal-Analysis/tree/ed763c234c51dc748f75d0618f3646c1b5d9c87c/Studies/Rotation) provides the reference video mirror and event windows. Our separate mask measurements use that same video. Test 5 also checks the [Sitrec configuration and display data](https://github.com/MickWest/sitrec/tree/85062d0b497a8ff9b3244c74d5e73b00caf285f5) against [Marik von Rennenkampff’s posted example](https://x.com/MvonRen/status/2137575354495815763). The original saved controls were unavailable, so that comparison is illustrative.
+- HeraldOTSS’s [Study 04](https://github.com/HeraldOTSS/UAP-Reconstructions/tree/dc201fff270bd99ccb66d310d6105e42d2216fd8/Gimbal/04-Projected-Vertical) provides the projected vertical replay, attitude data and archived matches. [Study 05](https://github.com/HeraldOTSS/UAP-Reconstructions/tree/dc201fff270bd99ccb66d310d6105e42d2216fd8/Gimbal/05-Apparent-Size) provides the polarity and timing archives, optical kernels and trajectory examples. Test 12 uses a second tracker. Test 15 drives the archived optics with modeled pointing. The optical settings already reflect study of this footage. We also replayed the [GoFast control](https://github.com/HeraldOTSS/UAP-Reconstructions/tree/dc201fff270bd99ccb66d310d6105e42d2216fd8/GoFast).
+- [Test 6](v1.2/APPENDIX.md#6-do-the-halves-lean-in-opposite-directions) compares explicit splits of the recorded patch in response to the [examples discussed by Peings](https://www.metabunk.org/threads/gimbal-glare-rotation-clouds-and-angles.14625/page-2#post-360629). The observation depends on the partition.
+
+The [source manifest](v1.2/out/sources.sha256), [pinned revisions](v1.2/pinned.sha256) and [download and replay script](v1.2/reproduce.sh) identify inputs. The new outline figure displays threshold-selected coordinates, with no interpolation between video frames. The test scripts and tables are supplied for inspection. Third-party footage, papers and software remain with their respective authors.
+
 ## Comparison by question
 
 | Question | West’s record | What we checked |

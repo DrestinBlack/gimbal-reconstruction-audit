@@ -2,6 +2,8 @@
 
 Alex Boge · 27 December 2026 · 0.9 · AI-assisted technical review
 
+[See the version 1.2 conclusion, figures and tests](../v1.2/README.md). The review below preserves the earlier bearing forecasts and their limitations.
+
 **The released imagery does not uniquely establish a physical U-turn, rotation of the airframe or extraordinary flight performance.** A contribution from the imaging system is plausible. A distant aircraft remains a candidate. We cannot identify the source or determine its range from this work.
 
 ## Three separate questions

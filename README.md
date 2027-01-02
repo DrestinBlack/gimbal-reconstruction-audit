@@ -1,12 +1,40 @@
 # Gimbal reconstruction audit
 
-**Alex Boge (@alexboge) · Expanded visual edition 1.1 · 27 December 2026**
+**The footage does not establish extraordinary performance, a physical reversal, or physical rotation of the source. Its identity and distance remain unresolved.**
 
-**[Start here · Gimbal in eleven questions](visual/README.md)**  ·  [Technical review](review/CONCLUSIONS.md)  ·  [Reproduce the figures](REPRODUCE.md#visual-edition)  ·  [Changes](CHANGELOG.md)
+The Navy’s 1,031 frames give us something we can test. We can measure the turn, predict how much camera geometry could explain and check whether a proposed flight also fits the clouds and the changing shape of the infrared image.
+
+**Alex Boge ([@alexboge](https://x.com/alexboge)) · Version 1.2 · 2 January 2027**
+
+**[Start here · Four visual comparisons](v1.2/README.md)** · [Six-page report](v1.2/Gimbal-1.2-Closing-Report.pdf) · [All 15 tests](v1.2/REPRODUCE.md#map) · [Run the checks](REPRODUCE.md) · [Changes](CHANGELOG.md)
 
 ## What the recording supports
 
-The imagery alone does not require a physical U-turn or establish extraordinary flight performance. Camera effects could contribute to the apparent rotation. The source and its range remain unresolved. In the [bearing forecasts](review/CONCLUSIONS.md#does-the-earlier-forecast-pick-a-winner), a distant straight path gives the smallest later errors at the first two cutoffs. A nearby reversal with adjustable heading and speed profile gives the smallest error at the last cutoff, where only three observations remain.
+[![Five measured outlines of the infrared image above a plot of the turn. The measured change was 111.88 degrees counterclockwise. An ideal camera model predicted 112.31 degrees but missed the fastest swing.](v1.2/figures/turn.png)](v1.2/README.md#how-much-of-the-turn-can-the-camera-predict)
+
+**The camera model gets remarkably close on the total turn.** With no measured target angles as input, the nominal model predicts 112.31° against 111.88° measured. Look near frame 980. The strongest 15-frame swing in the recording is about twice as large as the model’s strongest swing and comes 1.8 seconds later. Camera geometry can explain much of the change. The exact optical mechanism remains open.
+
+## What did all 40 combinations miss?
+
+The image grew rounder. In the late comparison, the long axis shortened and the short axis grew while the area barely changed. We paired five flight paths with eight optical settings each. **Twenty combinations matched the observed range of area changes. None matched the change in proportions.**
+
+[![All 40 combinations compared against nine outline measurements. The measured long-to-short axis ratio fell by 8.35 to 11.37 percent. The largest simulated drop was 4.11 percent.](v1.2/figures/shape.png)](v1.2/README.md#what-did-every-tested-combination-miss)
+
+[A closer look at shape](v1.2/t15/README.md) · [Every combination](v1.2/t15/settings.csv) · [Measured changes](v1.2/t15/measured.csv)
+
+A distant level aircraft remains plausible, but area alone cannot establish distance. Seven of the matches came from a level example starting at just 8 nautical miles. The two close **reversal** paths required exceptionally low airspeeds and exceeded both of the [illustrative lift limits](v1.2/t13/Methods.md) we tested. Those speeds belong to reconstructions. We have no measured airspeed for the source.
+
+| [Can one flight fit the bearings and clouds?](v1.2/README.md#can-one-flight-explain-both-direction-and-clouds) | [Which image turn follows the modeled reversal?](v1.2/README.md#which-event-is-the-reversal-supposed-to-precede) |
+|:---:|:---:|
+| [![Five flights compared on airspeed, bearing and cloud error](v1.2/figures/flights.png)](v1.2/figures/flights.png) | [![Four image turns and a reconstructed reversal](v1.2/figures/timing.png)](v1.2/figures/timing.png) |
+
+[Six more charts and tests 1–10](v1.2/APPENDIX.md) · [How to reproduce 1.2](v1.2/REPRODUCE.md) · [Sources and credit](PROVENANCE.md#version-12)
+
+## Earlier results worth keeping in view
+
+The [earlier bearing forecasts](review/CONCLUSIONS.md#does-the-earlier-forecast-pick-a-winner) give a distant straight path the smallest later errors at the first two cutoffs. A nearby reversal with adjustable heading and speed profile gives the smallest error at the last cutoff, where only three observations remain. Those tests score bearings. Version 1.2 also checks how each proposed flight fares on other measurements.
+
+[Eleven-question visual guide](visual/README.md) · [Earlier technical review](review/CONCLUSIONS.md) · [Rebuild the earlier figures](REPRODUCE.md#visual-edition)
 
 ## What changes if we allow a curved ground track?
 

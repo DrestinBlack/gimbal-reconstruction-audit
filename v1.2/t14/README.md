@@ -1,0 +1,27 @@
+# 14. How selective is the timing claim?
+
+I compared the claim in [Peings and von Rennenkampff, pp. 11–12, Fig. 7](https://arxiv.org/pdf/2306.08773v2) with the [PRI3 and Timing archives](https://github.com/HeraldOTSS/UAP-Reconstructions/tree/dc201fff270bd99ccb66d310d6105e42d2216fd8/Gimbal/05-Apparent-Size/audit). The authors describe the modeled ground slowdown near the first small turn, followed by an airspeed minimum near the long turn. The weaker question is whether a reversal precedes the sustained turn. These tests give quite different answers.
+
+## What counts as a turn?
+
+Use zero-based frames throughout. For each of nine threshold masks, unwrap the measured long-axis angle modulo 180°. For the four previously identified turns, use the median of each reference plateau in test 11. After the first plateau, find where a centered five-frame running median first covers at least 10%, 25%, 50% or 90% of the signed change for five consecutive frames. Assign the first frame of that run. These retrospective windows measure the steps and cannot independently establish the number of events. See events.csv. At the primary 60% contrast cutoff, the 10% starts are 717, 815, 867 and 979. The third reaches 90% at 924. The first and third onsets move by only a frame across the nine masks at the same 10% rule.
+
+## What counts as a stop?
+
+For the original gridded path I used its saved slant ranges. For the continuous intersection I used the same 104 rays as the reconstruction. The original source numbers start at 1 and the columns here start at 0. The revised 7.5 NM row in the source has a one-based turn near 769.70, hence 768.70 here. I use nominal 30 Hz for the underlying geometry to reproduce the reconstruction and 30000/1001 fps to convert video separations to seconds.
+
+Horizontal vectors are (east, north). Holding the original air-relative observer motion fixed, I replace the 120 kt wind from −35° with each tested wind. Intersect each horizontal projection B of the viewing ray with a line of direction u through the starting point P. With observer J, slant range is cross(P−J,u) / cross(B,u). Project ten-frame displacement onto u. Use the last positive-to-negative zero of signed velocity, interpolating between interval midpoints, conditional on positive first and negative last velocity. This means a horizontal reversal along a line. A crossing is not a sustained pause. A minimum of speed averaged over a long window can lie elsewhere. No radar timestamp was used or recovered.
+
+For the 8 NM grid the sign change is 769.61, the minimum horizontal airspeed interval centers at 945, and the upwind air component changes sign around 956.24. The minimum airspeed is about 31 kt, not zero. The analytic intersection puts the ground reversal at 769.81. These timings differ from the plateaus and from labels printed on smoothed curves. The revised example puts its minimum horizontal airspeed at 875. The kinematic screen in test 13 separately uses smoothed three-dimensional speeds.
+
+## Parameter coverage
+
+The factorial sweep uses 17 starting distances 6–10 NM at 0.25 NM spacing, 11 wind directions −45° to −25° at 2° spacing, five wind speeds 90–150 kt at 15 kt spacing, and 37 line directions −36° through 0° at 1° spacing. No rotation information selects a path. The family assumes straight ground lines and the paper’s ray history. It is deliberately narrow and reuses a direction reconstruction derived from this video. Wind perturbations hold the rays fixed and thus test geometry alone. None of the results constitutes a population frequency or assumes the paths to be flyable.
+
+Of 34,595 positive, initially upwind cases, 10,472 start at 6–8 NM and close 10–20%. This subset tests the larger closure claim, not the adjusted 6.75% case. All 10,472 reverse before the sustained image change. In 1,768 the next sustained change starts within two seconds of the reversal. Allowing any of the four steps raises that count to 9,554. Only 556 have a ground reversal within one second either side of the first step and an interval of minimum horizontal airspeed centered in the sustained 10–90% change. The 1 s and 2 s windows are illustrative. See coverage.csv for other tolerances, endpoint definitions, single crossings and speed caps. Subsets named “same” refer to the 6–8 NM and 10–20% filter, with only the stated additional restriction.
+
+## Why there is no chance probability
+
+As a diagnostic, shift the four measured events together by every integer offset that keeps the first onset and last 90% completion within the stated bounds. At the grid reversal, a two-second lead before the main turn occurs in 60/764 whole-record placements or 60/164 placements restricted to frames 600–1030. Allowing any next step gives 172/764 or 112/164. These are counts for artificial placements, not p-values. The model and optical geometry both depend on pointing history, the observation time was not randomly selected, and the report does not supply a calibrated clock or reaction-time distribution. No defensible random-event null follows from the recording. The broad ordering is compatible with the witness description and provides little discrimination within the close family.
+
+From the v1.2 directory run `python t14/timing.py` after preparing `input/tim.zip` and generating `out/measurements.csv`. The compressed grid retains all scenarios. anchors.csv distinguishes grid and analytic trajectories. Positive lead means the modeled reversal precedes the image event.

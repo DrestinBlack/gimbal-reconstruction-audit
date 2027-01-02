@@ -4,5 +4,7 @@ title: "Gimbal reconstruction audit"
 authors:
   - family-names: Boge
     given-names: Alex
-version: "1.1"
+version: "1.2"
+date-released: 2027-01-02
+repository-code: "https://github.com/DrestinBlack/gimbal-reconstruction-audit"
 type: software

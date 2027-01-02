@@ -2,6 +2,16 @@
 
 Start at the repository root. Do not use Python optimization flags, which disable assertions. The checks below run offline with their stated inputs. The optional [early data helper](early/inputs.py) downloads two public CSVs if absent and checks their hashes. No GPU is required.
 
+## Version 1.2
+
+From the repository root, check the numerical claims for tests 11–15 with stock Python 3.10 or newer. This command reads committed tables and needs no network connection.
+
+```sh
+(cd v1.2 && python3 verify_final.py)
+```
+
+The [version 1.2 guide](v1.2/REPRODUCE.md) maps the 15 questions to their data, covers the earlier regression checks and shows how to redraw the figures or repeat the source analysis. The full replay uses its own environment, pinned inputs and working directory. Check `sha256sum -c SHA256SUMS` before regenerating files.
+
 ## Offline check
 
 Run `python verify.py` with stock Python 3.10+. Expect minimum interval airspeeds 33.54 and 226.18 kt, ground and air window centers 751 and 931, and an area-based closure of 6.75%. Run `sha256sum -c SHA256SUMS` on Linux to check the packaged files.

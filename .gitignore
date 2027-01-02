@@ -5,3 +5,7 @@ __pycache__/
 *.pdf
 .env*
 .DS_Store
+/v1.2/input/
+/v1.2/raw.npy
+/v1.2/optics.py
+!/v1.2/Gimbal-1.2-Closing-Report.pdf

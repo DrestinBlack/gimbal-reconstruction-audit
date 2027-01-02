@@ -1,7 +1,7 @@
 # Gimbal in eleven questions
 
 **Expanded visual edition 1.1 · Alex Boge (@alexboge) · 27 December 2026**  
-[Main audit](../README.md) · [Technical conclusions](../review/CONCLUSIONS.md) · [Rebuild the plots](../REPRODUCE.md#visual-edition) · [Original gallery](../graphics/README.md)
+[Version 1.2 · Four new comparisons](../v1.2/README.md) · [Main audit](../README.md) · [Technical conclusions](../review/CONCLUSIONS.md) · [Rebuild the plots](../REPRODUCE.md#visual-edition) · [Original gallery](../graphics/README.md)
 
 The camera shows a direction. How far along that direction should we put the source? The first four figures show why this matters. The next three ask how to level the view. The last four compare optical effects, bearing forecasts, cloud motion and image growth.
 
